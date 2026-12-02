@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>JARVIS Bilgi Arenasi</title>
+<style>
+  * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: radial-gradient(circle at top, #13223f 0%, #070b14 100%); color: #fff; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 100vh; padding: 18px; }
+  .ust-panel { width: 100%; max-width: 420px; }
+  .bilgi-satiri { display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: bold; color: #00e5ff; margin-bottom: 10px; }
+  .rozet { background: rgba(0, 229, 255, 0.12); border: 1px solid rgba(0, 229, 255, 0.4); padding: 6px 12px; border-radius: 20px; }
+  .sure-kutusu { font-size: 18px; color: #ffd700; border-color: rgba(255, 215, 0, 0.5); background: rgba(255, 215, 0, 0.1); }
+  .sure-kritik { color: #ff3b5c !important; border-color: #ff3b5c !important; }
+  .ilerleme-dis { width: 100%; height: 6px; background: #1a263e; border-radius: 10px; overflow: hidden; margin-bottom: 15px; }
+  .ilerleme-ic { height: 100%; width: 10%; background: linear-gradient(90deg, #00e5ff, #0077ff); transition: width 0.4s; }
+  .soru-karti { background: linear-gradient(145deg, #121c33, #0d1426); border: 2px solid #00e5ff; border-radius: 18px; padding: 24px 18px; width: 100%; max-width: 420px; text-align: center; font-size: 19px; line-height: 1.45; box-shadow: 0 8px 25px rgba(0, 229, 255, 0.18); margin: auto 0; }
+  .jokerler { display: flex; gap: 10px; width: 100%; max-width: 420px; margin: 14px 0; }
+  .joker-btn { flex: 1; background: rgba(255, 193, 7, 0.12); border: 1px solid #ffc107; color: #ffd54f; padding: 10px; border-radius: 12px; font-size: 14px; font-weight: bold; text-align: center; }
+  .joker-btn:disabled { opacity: 0.3; border-color: #555; color: #777; }
+  .siklar { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 11px; margin-bottom: 10px; }
+  .sik-btn { background: linear-gradient(90deg, #16223b, #1d2c4d); color: #fff; border: 1px solid #2e4575; border-radius: 14px; padding: 15px 16px; font-size: 16px; text-align: left; display: flex; align-items: center; gap: 12px; }
+  .harf { background: #00e5ff; color: #070b14; font-weight: bold; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; }
+  .dogru { background: linear-gradient(90deg, #147a42, #1ea85c) !important; border-color: #4eff9b !important; }
+  .yanlis { background: linear-gradient(90deg, #961b1b, #c92828) !important; border-color: #ff6b6b !important; }
+  .gizli { visibility: hidden; }
+  #sonuc { display: none; text-align: center; width: 100%; max-width: 420px; background: #121c33; border: 2px solid #00e5ff; border-radius: 20px; padding: 30px 20px; margin: auto; }
+  #tekrar-btn { background: linear-gradient(90deg, #00e5ff, #0088ff); color: #000; font-weight: bold; font-size: 18px; border: none; border-radius: 14px; padding: 16px; margin-top: 20px; width: 100%; }
+</style>
+</head>
+<body>
+<div class="ust-panel" id="ust">
+  <div class="bilgi-satiri">
+    <span class="rozet" id="soru-no">Soru 1/10</span>
+    <span class="rozet sure-kutusu" id="sure">15 sn</span>
+    <span class="rozet" id="puan">0 Puan</span>
+  </div>
+  <div class="ilerleme-dis"><div class="ilerleme-ic" id="ilerleme"></div></div>
+</div>
+<div class="soru-karti" id="soru">Sistem baslatiliyor...</div>
+<div class="jokerler" id="joker-panel">
+  <button class="joker-btn" id="joker50" onclick="yuzdeElliKullan()">%50 Yari Yariya</button>
+  <button class="joker-btn" id="jokerSure" onclick="ekSureKullan()">+15 Saniye</button>
+</div>
+<div class="siklar" id="siklar"></div>
+<div id="sonuc">
+  <h2 style="color:#00e5ff;">Yarisma Tamamlandi!</h2>
+  <p id="final-puan" style="font-size:24px; font-weight:bold; color:#ffd700;"></p>
+  <p id="yorum" style="color:#9bb0d3; font-size:15px;"></p>
+  <button id="tekrar-btn" onclick="baslat()">Yeniden Yaris</button>
+</div>
+<script src="sorular.js"></script>
+<script>
+var audioCtx = null;
+function sesCal(tip) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    var osc = audioCtx.createOscillator();
+    var gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    var t = audioCtx.currentTime;
+    if (tip === 'dogru') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523, t);
+      osc.frequency.setValueAtTime(659, t + 0.1);
+      osc.frequency.setValueAtTime(784, t + 0.2);
+      gain.gain.setValueAtTime(0.25, t);
+      gain.gain.exponentialRampToValueAtTime(0.01, t + 0.45);
+      osc.start(t); osc.stop(t + 0.45);
+    } else if (tip === 'yanlis') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(180, t);
+      osc.frequency.linearRampToValueAtTime(100, t + 0.4);
+      gain.gain.setValueAtTime(0.25, t);
+      gain.gain.exponentialRampToValueAtTime(0.01, t + 0.45);
+      osc.start(t); osc.stop(t + 0.45);
+    } else {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, t);
+      gain.gain.setValueAtTime(0.15, t);
+      gain.gain.exponentialRampToValueAtTime(0.01, t + 0.2);
+      osc.start(t); osc.stop(t + 0.2);
+    }
+  } catch (e) {}
+}
+
+var tumSorular = [
+  { s: "Gunes sistemindeki en buyuk gezegen hangisidir?", a: ["Saturn", "Jupiter", "Neptun", "Uranus"], d: 1 },
+  { s: "Istiklal Marsi bestecisi kimdir?", a: ["Osman Zeki Ungor", "Mehmet Akif Ersoy", "Cemal Resit Rey", "Munir Nurettin Selcuk"], d: 0 },
+  { s: "Periyodik tabloda Au simgesi hangi elementtir?", a: ["Gumus", "Bakir", "Altin", "Aluminyum"], d: 2 },
+  { s: "Turkiye yuzolcumu en buyuk golu hangisidir?", a: ["Tuz Golu", "Beysehir Golu", "Egirdir Golu", "Van Golu"], d: 3 },
+  { s: "Kizil Gezegen olarak bilinen gezegen hangisidir?", a: ["Venus", "Mars", "Merkur", "Jupiter"], d: 1 },
+  { s: "Isik hizi saniyede yaklasik kac kilometredir?", a: ["150.000 km", "300.000 km", "500.000 km", "1.000.000 km"], d: 1 },
+  { s: "Mona Lisa tablosu hangi muzededir?", a: ["British Museum", "Prado Muzesi", "Louvre Muzesi", "Vatikan Muzesi"], d: 2 },
+  { s: "Insan vucudundaki en sert madde nedir?", a: ["Uyluk kemigi", "Dis minesi", "Kafatasi", "Tirnak"], d: 1 },
+  { s: "Python dilinin yaraticisi kimdir?", a: ["Guido van Rossum", "Linus Torvalds", "James Gosling", "Dennis Ritchie"], d: 0 },
+  { s: "Hangisi yenilenebilir enerji kaynagi degildir?", a: ["Gunes", "Ruzgar", "Dogalgaz", "Jeotermal"], d: 2 },
+  { s: "Dunyanin en derin okyanus cukuru hangisidir?", a: ["Java Cukuru", "Mariana Cukuru", "Tonga Cukuru", "Porto Riko Cukuru"], d: 1 },
+  { s: "Fatih Sultan Mehmet Istanbul'u kac yilinda fethetti?", a: ["1453", "1071", "1299", "1923"], d: 0 },
+  { s: "Hangi gezegenin halkalari en belirgindir?", a: ["Mars", "Merkur", "Saturn", "Venus"], d: 2 },
+  { s: "Turkiye'nin en yuksek dagi hangisidir?", a: ["Erciyes", "Uludag", "Agri Dagi", "Kackar"], d: 2 },
+  { s: "Ilk uzaya cikan insan kimdir?", a: ["Neil Armstrong", "Yuri Gagarin", "Buzz Aldrin", "Alan Shepard"], d: 1 }
+];
+
+var sorular = [], indeks = 0, puan = 0, kilit = false, kalanSure = 15, zamanlayici = null;
+
+async function baslat() {
+  sorular = await canliSorulariGetir();
+  indeks = 0; puan = 0;
+  document.getElementById("joker50").disabled = false;
+  document.getElementById("jokerSure").disabled = false;
+  document.getElementById("ust").style.display = "block";
+  document.getElementById("soru").style.display = "block";
+  document.getElementById("joker-panel").style.display = "flex";
+  document.getElementById("siklar").style.display = "flex";
+  document.getElementById("sonuc").style.display = "none";
+  soruGoster();
+}
+
+function soruGoster() {
+  kilit = false; clearInterval(zamanlayici); kalanSure = 15; sureGuncelle();
+  zamanlayici = setInterval(function() {
+    kalanSure--; sureGuncelle();
+    if (kalanSure <= 0) { clearInterval(zamanlayici); sureBitti(); }
+  }, 1000);
+  var m = sorular[indeks];
+  document.getElementById("soru-no").innerText = "Soru " + (indeks + 1) + "/10";
+  document.getElementById("puan").innerText = puan + " Puan";
+  document.getElementById("ilerleme").style.width = ((indeks + 1) * 10) + "%";
+  document.getElementById("soru").innerText = m.s;
+  var d = document.getElementById("siklar"); d.innerHTML = "";
+  var harfler = ["A", "B", "C", "D"];
+  for (var i = 0; i < 4; i++) {
+    (function(idx) {
+      var b = document.createElement("button"); b.className = "sik-btn";
+      b.innerHTML = '<span class="harf">' + harfler[idx] + '</span><span>' + m.a[idx] + '</span>';
+      b.onclick = function() { cevapKontrol(idx, b); };
+      d.appendChild(b);
+    })(i);
+  }
+}
+
+function sureGuncelle() {
+  var el = document.getElementById("sure"); el.innerText = kalanSure + " sn";
+  if (kalanSure <= 5) el.classList.add("sure-kritik"); else el.classList.remove("sure-kritik");
+}
+
+function sureBitti() {
+  if (kilit) return; kilit = true; sesCal('yanlis');
+  document.getElementById("siklar").children[sorular[indeks].d].classList.add("dogru");
+  setTimeout(sonrakiAdim, 1300);
+}
+
+function cevapKontrol(secilen, btn) {
+  if (kilit) return; kilit = true; clearInterval(zamanlayici);
+  var dogru = sorular[indeks].d;
+  var butonlar = document.getElementById("siklar").children;
+  if (secilen === dogru) {
+    sesCal('dogru'); btn.classList.add("dogru");
+    puan += 100 + (kalanSure * 5);
+    document.getElementById("puan").innerText = puan + " Puan";
+  } else {
+    sesCal('yanlis'); btn.classList.add("yanlis"); butonlar[dogru].classList.add("dogru");
+  }
+  setTimeout(sonrakiAdim, 1200);
+}
+
+function sonrakiAdim() {
+  indeks++; if (indeks < sorular.length) soruGoster(); else bitir();
+}
+
+function yuzdeElliKullan() {
+  if (kilit) return; document.getElementById("joker50").disabled = true; sesCal('joker');
+  var dogru = sorular[indeks].d;
+  var butonlar = document.getElementById("siklar").children;
+  var yanlislar = [0, 1, 2, 3].filter(function(i) { return i !== dogru; }).sort(function() { return 0.5 - Math.random(); });
+  butonlar[yanlislar[0]].classList.add("gizli"); butonlar[yanlislar[1]].classList.add("gizli");
+}
+
+function ekSureKullan() {
+  if (kilit) return; document.getElementById("jokerSure").disabled = true; sesCal('joker');
+  kalanSure += 15; sureGuncelle();
+}
+
+function bitir() {
+  clearInterval(zamanlayici); sesCal('dogru');
+  document.getElementById("ust").style.display = "none";
+  document.getElementById("soru").style.display = "none";
+  document.getElementById("joker-panel").style.display = "none";
+  document.getElementById("siklar").style.display = "none";
+  document.getElementById("sonuc").style.display = "block";
+  document.getElementById("final-puan").innerText = puan + " Puan";
+  document.getElementById("yorum").innerText = puan >= 1200 ? "Muhtesem! JARVIS seviyesinde performans!" : "Harika deneme, tekrar yarisip rekorunu kirabilirsin!";
+}
+baslat();
+</script>
+</body>
+</html>
