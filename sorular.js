@@ -1,14 +1,9 @@
 var yedekSorular = [
-  { s: "Gunes sistemindeki en buyuk gezegen hangisidir?", a: ["Saturn", "Jupiter", "Neptun", "Uranus"], d: 1 },
-  { s: "Istiklal Marsi bestecisi kimdir?", a: ["Osman Zeki Ungor", "Mehmet Akif Ersoy", "Cemal Resit Rey", "Munir Nurettin Selcuk"], d: 0 },
-  { s: "Periyodik tabloda Au simgesi hangi elementtir?", a: ["Gumus", "Bakir", "Altin", "Aluminyum"], d: 2 },
-  { s: "Turkiye yuzolcumu en buyuk golu hangisidir?", a: ["Tuz Golu", "Beysehir Golu", "Egirdir Golu", "Van Golu"], d: 3 },
-  { s: "Kizil Gezegen olarak bilinen gezegen hangisidir?", a: ["Venus", "Mars", "Merkur", "Jupiter"], d: 1 },
-  { s: "Isik hizi saniyede yaklasik kac kilometredir?", a: ["150.000 km", "300.000 km", "500.000 km", "1.000.000 km"], d: 1 },
-  { s: "Mona Lisa tablosu hangi muzededir?", a: ["British Museum", "Prado Muzesi", "Louvre Muzesi", "Vatikan Muzesi"], d: 2 },
-  { s: "Insan vucudundaki en sert madde nedir?", a: ["Uyluk kemigi", "Dis minesi", "Kafatasi", "Tirnak"], d: 1 },
-  { s: "Python dilinin yaraticisi kimdir?", a: ["Guido van Rossum", "Linus Torvalds", "James Gosling", "Dennis Ritchie"], d: 0 },
-  { s: "Hangisi yenilenebilir enerji kaynagi degildir?", a: ["Gunes", "Ruzgar", "Dogalgaz", "Jeotermal"], d: 2 }
+  { s: "Güneş sistemindeki en büyük gezegen hangisidir?", a: ["Satürn", "Jüpiter", "Neptün", "Uranüs"], d: 1 },
+  { s: "İstiklal Marşı bestecisi kimdir?", a: ["Osman Zeki Üngör", "Mehmet Akif Ersoy", "Cemal Reşit Rey", "Münir Nurettin Selçuk"], d: 0 },
+  { s: "Periyodik tabloda Au simgesi hangi elementtir?", a: ["Gümüş", "Bakır", "Altın", "Alüminyum"], d: 2 },
+  { s: "Türkiye yüzölçümü en büyük gölü hangisidir?", a: ["Tuz Gölü", "Beyşehir Gölü", "Eğirdir Gölü", "Van Gölü"], d: 3 },
+  { s: "Kızıl Gezegen olarak bilinen gezegen hangisidir?", a: ["Venüs", "Mars", "Merkür", "Jüpiter"], d: 1 }
 ];
 
 function decodeHtml(html) {
@@ -19,17 +14,20 @@ function decodeHtml(html) {
 
 async function cevirTr(metin) {
   try {
-    var r = await fetch("https://translate://translate_a/single?client=gtx&sl=en&tl=tr&dt=t&q=" + encodeURIComponent(metin));
-    var j = await r.json();
-    return j[0].map(function(x) { return x[0]; }).join("");
-  } catch (e) { return metin; }
+    var r1 = await fetch("https://translated.net" + encodeURIComponent(metin) + "&langpair=en|tr");
+    var j1 = await r1.json();
+    if (j1 && j1.responseData && j1.responseData.translatedText) {
+      return decodeHtml(j1.responseData.translatedText);
+    }
+  } catch (e) {}
+  return metin;
 }
 
 async function canliSorulariGetir() {
-  document.getElementById("soru").innerText = "JARVIS veritabanindan yeni sorular cekiliyor...";
+  document.getElementById("soru").innerText = "JARVIS veritabanından yeni Türkçe sorular hazırlanıyor...";
   document.getElementById("siklar").innerHTML = "";
   try {
-    var res = await fetch("https://opentdb.com/api.php?amount=10&type=multiple");
+    var res = await fetch("https://opentdb.com");
     var data = await res.json();
     if (data.response_code === 0 && data.results.length > 0) {
       var yeniListe = [];
