@@ -1,49 +1,35 @@
 var yedekSorular = [
   { s: "Güneş sistemindeki en büyük gezegen hangisidir?", a: ["Satürn", "Jüpiter", "Neptün", "Uranüs"], d: 1 },
-  { s: "İstiklal Marşı bestecisi kimdir?", a: ["Osman Zeki Üngör", "Mehmet Akif Ersoy", "Cemal Reşit Rey", "Münir Nurettin Selçuk"], d: 0 },
-  { s: "Periyodik tabloda Au simgesi hangi elementtir?", a: ["Gümüş", "Bakır", "Altın", "Alüminyum"], d: 2 },
-  { s: "Türkiye yüzölçümü en büyük gölü hangisidir?", a: ["Tuz Gölü", "Beyşehir Gölü", "Eğirdir Gölü", "Van Gölü"], d: 3 },
-  { s: "Kızıl Gezegen olarak bilinen gezegen hangisidir?", a: ["Venüs", "Mars", "Merkür", "Jüpiter"], d: 1 }
+  { s: "İstiklal Marşı bestecisi kimdir?", a: ["Osman Zeki Üngör", "Mehmet Akif Ersoy", "Cemal Reşit Rey", "Münir Nurettin Selçuk"], d: 0 }
 ];
-
-function decodeHtml(html) {
-  var txt = document.createElement("textarea");
-  txt.innerHTML = html;
-  return txt.value;
-}
-
-async function cevirTr(metin) {
+function decodeHtml(h) { var t = document.createElement("textarea"); t.innerHTML = h; return t.value; }
+async function cevirTr(m) {
   try {
-    var r1 = await fetch("https://translated.net" + encodeURIComponent(metin) + "&langpair=en|tr");
-    var j1 = await r1.json();
-    if (j1 && j1.responseData && j1.responseData.translatedText) {
-      return decodeHtml(j1.responseData.translatedText);
-    }
+    var r = await fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(m) + "&langpair=en|tr");
+    var j = await r.json();
+    if (j && j.responseData && j.responseData.translatedText) return decodeHtml(j.responseData.translatedText);
   } catch (e) {}
-  return metin;
+  return m;
 }
-
 async function canliSorulariGetir() {
-  document.getElementById("soru").innerText = "JARVIS veritabanından yeni Türkçe sorular hazırlanıyor...";
+  document.getElementById("soru").innerText = "JARVIS Türkçe soruları hazırlıyor...";
   document.getElementById("siklar").innerHTML = "";
   try {
-    var res = await fetch("https://opentdb.com");
+    var res = await fetch("https://opentdb.com/api.php?amount=10&type=multiple");
     var data = await res.json();
-    if (data.response_code === 0 && data.results.length > 0) {
-      var yeniListe = [];
+    if (data.response_code === 0) {
+      var liste = [];
       for (var i = 0; i < data.results.length; i++) {
-        var item = data.results[i];
-        var soruTr = await cevirTr(decodeHtml(item.question));
-        var dogruTr = await cevirTr(decodeHtml(item.correct_answer));
-        var yanlisTr = [];
-        for (var k = 0; k < item.incorrect_answers.length; k++) {
-          yanlisTr.push(await cevirTr(decodeHtml(item.incorrect_answers[k])));
-        }
-        var siklar = yanlisTr.concat([dogruTr]).sort(function() { return 0.5 - Math.random(); });
-        yeniListe.push({ s: soruTr, a: siklar, d: siklar.indexOf(dogruTr) });
+        var it = data.results[i];
+        var sTr = await cevirTr(decodeHtml(it.question));
+        var dTr = await cevirTr(decodeHtml(it.correct_answer));
+        var yTr = [];
+        for (var k = 0; k < it.incorrect_answers.length; k++) yTr.push(await cevirTr(decodeHtml(it.incorrect_answers[k])));
+        var sik = yTr.concat([dTr]).sort(function() { return 0.5 - Math.random(); });
+        liste.push({ s: sTr, a: sik, d: sik.indexOf(dTr) });
       }
-      return yeniListe;
+      return liste;
     }
   } catch (e) {}
-  return yedekSorular.slice().sort(function() { return 0.5 - Math.random(); });
+  return yedekSorular;
 }
