@@ -868,5 +868,735 @@ var havuz = [
       "Clint Eastwood"
     ],
     "d": 0
+  },
+  {
+    "s": "Türkiye bayrağı neye benziyor?",
+    "a": [
+      "Kırmızı, beyaz ve yeşil renklerde üç eşit yatay şerit.",
+      "Kırmızı zemin üzerinde, kenarlara doğru uzanan sekiz genişleyen ışını olan sarı bir güneş.",
+      "Kırmızı zemin üzerinde beyaz bir hilal ve yıldız.",
+      "Sol üst köşede beş sarı yıldız bulunan kırmızı renkli."
+    ],
+    "d": 2
+  },
+  {
+    "s": "M.S. 79 yılında Vezüv Yanardağı'ndan çıkan volkanik külün altında kalan Roma şehri hangisidir?",
+    "a": [
+      "Capua",
+      "Pompeii",
+      "Cenova",
+      "Ostia"
+    ],
+    "d": 1
+  },
+  {
+    "s": "Chrissie Hynde seksenlerin başında hangi gruptaydı?",
+    "a": [
+      "The Pogues",
+      "Def Leppard",
+      "Journey",
+      "The Pretenders"
+    ],
+    "d": 3
+  },
+  {
+    "s": "Mart, Nisan ve Mayıs aylarındaki toplam gün sayısı kaçtır?",
+    "a": [
+      "90",
+      "92",
+      "91",
+      "89"
+    ],
+    "d": 1
+  },
+  {
+    "s": "Ontoloji neyin çalışmasıdır?",
+    "a": [
+      "varlık",
+      "otlar",
+      "kasların bilimsel çalışması",
+      "toprağın yaşam üzerindeki etkisini inceleyen bir toprak bilimi dalı"
+    ],
+    "d": 0
+  },
+  {
+    "s": "Hangi metal grubunun solisti Ozzy Osbourne'dur?",
+    "a": [
+      "Def Leppard",
+      "Metallica",
+      "Black Sabbath",
+      "Poison"
+    ],
+    "d": 2
+  },
+  {
+    "s": "Bunlardan hangisi Meksika yemeği değildir?",
+    "a": [
+      "Tamale",
+      "Maafe",
+      "Enchilada",
+      "Pozole"
+    ],
+    "d": 1
+  },
+  {
+    "s": "Gladyatör hangi yılda vizyona girdi?",
+    "a": [
+      "2000",
+      "2003",
+      "1997",
+      "2006"
+    ],
+    "d": 0
+  },
+  {
+    "s": "2001 sonbaharında ABD'de postalanan mektuplar yoluyla hangi bakteriyel hastalık yayılmıştır?",
+    "a": [
+      "Kolera",
+      "Şarbon",
+      "Veba",
+      "Tüberküloz"
+    ],
+    "d": 1
+  },
+  {
+    "s": "Golf Akıntısı hangi okyanusta akar?",
+    "a": [
+      "Atlantik",
+      "Hint",
+      "Pasifik",
+      "Arktik"
+    ],
+    "d": 0
+  },
+  {
+    "s": "1981 yılında Lee Dorsey'in \"Working in the Coal Mine\" adlı şarkısını hangi Amerikan new wave grubu cover'ladı?",
+    "a": [
+      "Devo",
+      "The B-52's",
+      "Talking Heads",
+      "Oingo Boingo"
+    ],
+    "d": 0
+  },
+  {
+    "s": "Teksas eyalet mührünün, bayrağının ve takma adının merkezinde ne vardır?",
+    "a": [
+      "Bir at",
+      "Bir yıldız",
+      "Bir nehir",
+      "Bir güneş"
+    ],
+    "d": 1
+  },
+  {
+    "s": "Bu hayvanlardan hangisini Nestlé logosunda bulabilirsiniz?",
+    "a": [
+      "Kaplan",
+      "Köpek",
+      "Balık",
+      "Kuş"
+    ],
+    "d": 3
+  },
+  {
+    "s": "Hangi Amerikan rock grubu \"Good Vibrations\" şarkısını çıkarmıştır?",
+    "a": [
+      "The Four Seasons",
+      "The Monkees",
+      "The Beach Boys",
+      "Jan ve Dean"
+    ],
+    "d": 2
+  },
+  {
+    "s": "Hangi metal İspanyolca \"plata\" terimine karşılık gelir?",
+    "a": [
+      "Gümüş",
+      "Demir",
+      "Altın",
+      "Bakır"
+    ],
+    "d": 0
+  },
+  {
+    "s": "1773 yılında hangi şehirde devrimci bir \"Çay Partisi\" düzenlenmiştir?",
+    "a": [
+      "Memphis",
+      "Paris",
+      "Boston",
+      "Ohio"
+    ],
+    "d": 2
+  },
+  {
+    "s": "1973-74 yıllarındaki \"Zebra cinayetleri\" hangi ABD şehrinde gerçekleşti?",
+    "a": [
+      "Los Angeles",
+      "San Francisco",
+      "Chicago",
+      "New York"
+    ],
+    "d": 1
+  },
+  {
+    "s": "Bir ülkede yaşayan tüm insanların sayıldığı, hükümet tarafından yürütülen sürece ne ad verilir?",
+    "a": [
+      "Nüfus sayımı",
+      "Seçmen listesi",
+      "Anket",
+      "Nüfus kaydı"
+    ],
+    "d": 0
+  },
+  {
+    "s": "Hangi Güney Amerika çölü, Dünya üzerindeki en kurak kutup dışı çöl olarak kabul edilir?",
+    "a": [
+      "Sechura Çölü",
+      "Atacama Çölü",
+      "Monte Çölü",
+      "Patagonya Çölü"
+    ],
+    "d": 1
+  },
+  {
+    "s": "Bu markalardan hangisinin logosunda bir tavus kuşu vardır?",
+    "a": [
+      "NBC",
+      "Slazenger",
+      "ING Grubu",
+      "Porsche"
+    ],
+    "d": 0
+  },
+  {
+    "s": "Hangi hastalık adını Latince yengeç kelimesinden almaktadır?",
+    "a": [
+      "Cüzzam",
+      "Sıtma",
+      "Kanser",
+      "Diyabet"
+    ],
+    "d": 2
+  },
+  {
+    "s": "Rushmore Dağı hangi eyalette bulunmaktadır?",
+    "a": [
+      "Wyoming",
+      "Missouri",
+      "Kaliforniya",
+      "Güney Dakota"
+    ],
+    "d": 3
+  },
+  {
+    "s": "Birleşik Krallık'taki en yüksek dağ hangisidir?",
+    "a": [
+      "Snowdon Dağı",
+      "Carrantuohill",
+      "Scafell Pike",
+      "Ben Nevis"
+    ],
+    "d": 3
+  },
+  {
+    "s": "1964 tarihli Medeni Haklar Yasası'nı hangi başkan imzalamıştır?",
+    "a": [
+      "Jimmy Carter",
+      "Richard Nixon",
+      "John F. Kennedy",
+      "Lyndon B. Johnson"
+    ],
+    "d": 3
+  },
+  {
+    "s": "Üçüncü Adam filminde Harry Lime karakterini hangi oyuncu canlandırmıştır?",
+    "a": [
+      "James Stewart",
+      "John Belushi",
+      "Humphrey Bogart",
+      "Orson Welles"
+    ],
+    "d": 3
+  },
+  {
+    "s": "Hangi içecek Schooner bardağında servis edilir?",
+    "a": [
+      "Şeri",
+      "Votka",
+      "Brendi",
+      "Viski"
+    ],
+    "d": 0
+  },
+  {
+    "s": "Rusya'nın başlıca iç güvenlik teşkilatının adı nedir?",
+    "a": [
+      "Federal Güvenlik Servisi",
+      "İç Güvenlik Sekreterliği",
+      "Savunma Bakanlığı",
+      "İçişleri Bakanlığı"
+    ],
+    "d": 0
+  },
+  {
+    "s": "Operada solo şarkı için kullanılan terim nedir?",
+    "a": [
+      "Ağıt",
+      "Adagio",
+      "Aryo",
+      "Düet"
+    ],
+    "d": 2
+  },
+  {
+    "s": "Osmanlı İmparatorluğu en geniş toprak sınırlarına ne zaman ulaşmıştır?",
+    "a": [
+      "1189",
+      "1453",
+      "1916",
+      "1683"
+    ],
+    "d": 3
+  },
+  {
+    "s": "Picasso'nun milliyeti nedir?",
+    "a": [
+      "İspanyol",
+      "Meksikalı",
+      "Portekizli",
+      "Andorralı"
+    ],
+    "d": 0
+  },
+  {
+    "s": "\"My Heart Will Go On\" şarkısını hangi Kanadalı şarkıcı çıkarmıştır?",
+    "a": [
+      "Shania Twain",
+      "Sarah McLachlan",
+      "Céline Dion",
+      "Alanis Morissette"
+    ],
+    "d": 2
+  },
+  {
+    "s": "Yere yayılan bitkiler nasıl büyür?",
+    "a": [
+      "Su altında yayılırlar",
+      "Yer üstünde yayılırlar",
+      "Dikey yüzeylere tırmanırlar",
+      "Hayvanlara tutunurlar"
+    ],
+    "d": 1
+  },
+  {
+    "s": "Hangi enerji içeceği markası Krating Daeng adlı bir Tayland toniğinden uyarlanmıştır?",
+    "a": [
+      "Rockstar",
+      "Red Bull",
+      "Monster Energy",
+      "Lucozade"
+    ],
+    "d": 1
+  },
+  {
+    "s": "Hangi ülke Cebelitarık Boğazı ile İspanya'dan ayrılmaktadır?",
+    "a": [
+      "Mısır",
+      "Fas",
+      "Libya",
+      "Tunus"
+    ],
+    "d": 1
+  },
+  {
+    "s": "Dezmoloji neyin çalışmasıdır?",
+    "a": [
+      "Karıncalar",
+      "Bağ dokuları",
+      "Kelebekler ve güveler",
+      "Bilinemeyen şeyler"
+    ],
+    "d": 1
+  },
+  {
+    "s": "İskoçya'nın başkenti neresidir?",
+    "a": [
+      "Aberdeen",
+      "Glasgow",
+      "Edinburgh",
+      "Cardiff"
+    ],
+    "d": 2
+  },
+  {
+    "s": "Hangi makarnanın adı \"Kalemler\" anlamına gelir?",
+    "a": [
+      "Fusilli",
+      "Penne",
+      "Ravioli",
+      "Orecchiette"
+    ],
+    "d": 1
+  },
+  {
+    "s": "Curitiba şehri hangi ülkede bulunmaktadır?",
+    "a": [
+      "Uruguay",
+      "Brezilya",
+      "Peru",
+      "Bahamalar"
+    ],
+    "d": 1
+  },
+  {
+    "s": "Hangi Amerikan rock grubu \"About a Girl\" adlı şarkıyı çıkarmıştır?",
+    "a": [
+      "Soundgarden",
+      "Nirvana",
+      "Pearl Jam",
+      "Stone Temple Pilots"
+    ],
+    "d": 1
+  },
+  {
+    "s": "Safra hangi organda üretilir?",
+    "a": [
+      "Karaciğer",
+      "Böbrek",
+      "Mesane",
+      "Kalp"
+    ],
+    "d": 0
+  },
+  {
+    "s": "Gitarist Slash en çok hangi rock grubunda çalmasıyla bilinir?",
+    "a": [
+      "Guns N' Roses",
+      "The Clash",
+      "The Ramones",
+      "Sex Pistols"
+    ],
+    "d": 0
+  },
+  {
+    "s": "Küçük kızıl geyik, hangi kıtada bulunan tek geyik türüdür?",
+    "a": [
+      "Avustralasya",
+      "Kuzey Amerika",
+      "Asya",
+      "Afrika"
+    ],
+    "d": 3
+  },
+  {
+    "s": "Sir Stamford Raffles hangi Asya ülkesini kurmuştur?",
+    "a": [
+      "Myanmar",
+      "Tayland",
+      "Singapur",
+      "Tayvan"
+    ],
+    "d": 2
+  },
+  {
+    "s": "Hangi Kanada şehri, A. A. Milne'in Winnie the Pooh karakterine ilham veren gerçek ayıya adını vermiştir?",
+    "a": [
+      "Winnipeg",
+      "Calgary",
+      "Vancouver",
+      "Toronto"
+    ],
+    "d": 0
+  },
+  {
+    "s": "Pekin ördeği nasıl hazırlanır?",
+    "a": [
+      "Kızartılarak",
+      "Fırında",
+      "Haşlanarak",
+      "Buharda"
+    ],
+    "d": 1
+  },
+  {
+    "s": "1977 tarihli \"Out of the Blue\" albümünü hangi grup çıkarmıştır?",
+    "a": [
+      "Deep Purple",
+      "The Kinks",
+      "Electric Light Orchestra",
+      "Supertramp"
+    ],
+    "d": 2
+  },
+  {
+    "s": "Vişnu'nun bir enkarnasyonu olan hangi Hindu tanrısı sevgi ve şefkatle ilişkilendirilir?",
+    "a": [
+      "Vişnu",
+      "Brihaspati",
+      "Şiva",
+      "Krişna"
+    ],
+    "d": 3
+  },
+  {
+    "s": "Bunlardan hangisi popüler bir programlama dilidir?",
+    "a": [
+      "Goku",
+      "Java",
+      "Flark",
+      "Anon"
+    ],
+    "d": 1
+  },
+  {
+    "s": "Avustralya'dan hangi enlem çizgisi geçer?",
+    "a": [
+      "Yengeç Dönencesi",
+      "Ekvator",
+      "Oğlak Dönencesi",
+      "Kuzey Kutup Dairesi"
+    ],
+    "d": 2
+  },
+  {
+    "s": "Gandhi filminin konusu nedir?",
+    "a": [
+      "İngiliz yönetimine karşı çıkan Hint ayaklanmalarının ünlü lideri olan avukatın hayatı.",
+      "İki dolandırıcı, en büyük dolandırıcılığı gerçekleştirmek için güçlerini birleştirir.",
+      "Yetenekli bir sahtekâr ve dolandırıcı, bir FBI ajanı tarafından takip edilir.",
+      "New York'un kuzey kesiminden özgür bir siyah adam kaçırılır ve satılır."
+    ],
+    "d": 0
+  },
+  {
+    "s": "\"Sachertorte\" hangi ülkeye ait bir çikolatalı pastadır?",
+    "a": [
+      "Almanya",
+      "Belçika",
+      "İsviçre",
+      "Avusturya"
+    ],
+    "d": 3
+  },
+  {
+    "s": "Hangi İngiliz heavy metal grubu \"Paranoid\" adlı şarkıyı çıkarmıştır?",
+    "a": [
+      "Kasabian",
+      "Emerson, Lake ve Palmer",
+      "Black Sabbath",
+      "Skunk Anansie"
+    ],
+    "d": 2
+  },
+  {
+    "s": "Hangi filmde \"Dr. Evil\" karakteri vardır?",
+    "a": [
+      "Austin Powers: Uluslararası Gizem Adamı",
+      "Zor Ölüm",
+      "Ucuz Roman",
+      "Robin Hood'un Maceraları"
+    ],
+    "d": 0
+  },
+  {
+    "s": "Hangi ülke Yeni Zelanda'da bir Greenpeace gemisini havaya uçurdu?",
+    "a": [
+      "Rusya",
+      "Fransa",
+      "Çin",
+      "İtalya"
+    ],
+    "d": 1
+  },
+  {
+    "s": "Hangi İngiliz kralı \"Aslan Yürekli\" olarak bilinirdi?",
+    "a": [
+      "I. Richard",
+      "II. Henry",
+      "I. Edward",
+      "VIII. Henry"
+    ],
+    "d": 0
+  },
+  {
+    "s": "Hangi ülke brennivín içeceği ile ilişkilendirilir?",
+    "a": [
+      "Çek Cumhuriyeti",
+      "Nepal",
+      "İzlanda",
+      "Avusturya"
+    ],
+    "d": 2
+  },
+  {
+    "s": "\"Clocks\" şarkısını hangi İngiliz grubu çıkarmıştır?",
+    "a": [
+      "Snow Patrol",
+      "Coldplay",
+      "Travis",
+      "Keane"
+    ],
+    "d": 1
+  },
+  {
+    "s": "Teğmen Pinkerton hangi operada yer alır?",
+    "a": [
+      "HMS Pinafore",
+      "Madam Butterfly",
+      "Candide",
+      "Kuğu Gölü"
+    ],
+    "d": 1
+  },
+  {
+    "s": "Das Boot filminin konusu nedir?",
+    "a": [
+      "İki kız kırsal kesime taşındığında yakınlarda yaşayan orman ruhlarıyla maceralar yaşarlar.",
+      "II. Dünya Savaşı'nda bir Alman denizaltısının içindeki dar alan korkusu yaratan dünya.",
+      "Eski bir Roma generali, ailesini öldüren imparatordan intikam almak istemektedir.",
+      "Savaş esirleri II. Dünya Savaşı sırasında bir Alman kampından kaçmayı planlıyor."
+    ],
+    "d": 1
+  },
+  {
+    "s": "Björn Borg hangi sporla ilişkilendirilir?",
+    "a": [
+      "Tenis",
+      "Voleybol",
+      "Futbol",
+      "Ragbi"
+    ],
+    "d": 0
+  },
+  {
+    "s": "Aşağıdakilerden hangisi Adam Smith'i tanımlar?",
+    "a": [
+      "Doğu Avrupa'yı demokrasiye açmak için reformlar yapan Sovyet Komünist Partisi lideri.",
+      "Sosyal filozof ve klasik iktisadın öncüsü.",
+      "İngiltere'nin ilk Norman Kralı",
+      "Batı Hristiyan düşüncesinin büyük bir kısmını şekillendiren etkili Hristiyan aziz ve yazar."
+    ],
+    "d": 1
+  },
+  {
+    "s": "Bu yemeklerden hangisini Afganistan'da bulmayı en çok beklersiniz?",
+    "a": [
+      "Frikadeller",
+      "Kâbul Pilavı",
+      "Masala Dosa",
+      "Ema Datshi"
+    ],
+    "d": 1
+  },
+  {
+    "s": "\"Zemberekkuşu'nun Güncesi\"ni hangi yazar yazmıştır?",
+    "a": [
+      "Oscar Wilde",
+      "Haruki Murakami",
+      "Umberto Eco",
+      "Søren Kierkegaard"
+    ],
+    "d": 1
+  },
+  {
+    "s": "Cüce gezegen Plüton, Güneş Sistemi'nin hangi bölgesinde yörüngede döner?",
+    "a": [
+      "Kuiper Kuşağı",
+      "Asteroit Kuşağı",
+      "Dağınık Disk",
+      "Oort Bulutu"
+    ],
+    "d": 0
+  },
+  {
+    "s": "Hangi Amerikalı şarkıcı, söz yazarı ve dansçı 'The Way You Make Me Feel' adlı şarkıyı çıkarmıştır?",
+    "a": [
+      "Prince",
+      "Stevie Wonder",
+      "Michael Jackson",
+      "Lionel Richie"
+    ],
+    "d": 2
+  },
+  {
+    "s": "Üç kenarı olan şeklin adı nedir?",
+    "a": [
+      "Paralelkenar",
+      "Yamuk",
+      "Kare",
+      "Üçgen"
+    ],
+    "d": 3
+  },
+  {
+    "s": "UNESCO Dünya Mirası Listesi'nde yer alan Mostar hangi ülkede bulunmaktadır?",
+    "a": [
+      "Türkiye",
+      "Arjantin",
+      "Estonya",
+      "Bosna-Hersek"
+    ],
+    "d": 3
+  },
+  {
+    "s": "Hangi İngiliz rock grubu (1970-) \"News of the World\" adlı stüdyo albümünü çıkarmıştır?",
+    "a": [
+      "Pink Floyd",
+      "Queen",
+      "The Who",
+      "Led Zeppelin"
+    ],
+    "d": 1
+  },
+  {
+    "s": "Orta Çağ'da sıradan metalleri altına dönüştürme takıntısı olan kişiler kimlerdi?",
+    "a": [
+      "Simyacılar",
+      "Hussarlar",
+      "Mumcular",
+      "Maden eriticiler"
+    ],
+    "d": 0
+  },
+  {
+    "s": "John F. Kennedy'nin suikastçısı Lee Harvey Oswald'ı kim vurdu?",
+    "a": [
+      "Mark David Chapman",
+      "Jack Ruby",
+      "James Earl Ray",
+      "Sirhan Sirhan"
+    ],
+    "d": 1
+  },
+  {
+    "s": "Hangi matematikçinin hayatı Akıl Oyunları filmine ilham kaynağı olmuştur?",
+    "a": [
+      "Kurt Gödel",
+      "John Nash",
+      "Alan Turing",
+      "Paul Erdős"
+    ],
+    "d": 1
+  },
+  {
+    "s": "Somatoloji neyin çalışmasıdır?",
+    "a": [
+      "organizmaların işlevleri ve yapıları ile ilgili olarak incelenmesi ve psikolojisi",
+      "insan özelliklerinin çalışması",
+      "ahşap",
+      "gözler"
+    ],
+    "d": 1
+  },
+  {
+    "s": "Hangi Fransız elektronik müzik ikilisi \"Harder, Better, Faster, Stronger\" adlı şarkıyı çıkarmıştır?",
+    "a": [
+      "Gong",
+      "Daft Punk",
+      "Nouvelle Vague",
+      "Indochine"
+    ],
+    "d": 1
   }
 ];
