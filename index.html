@@ -28,25 +28,19 @@
   .dogru { background: linear-gradient(90deg, #147a42, #1ea85c) !important; border-color: #4eff9b !important; }
   .yanlis { background: linear-gradient(90deg, #961b1b, #c92828) !important; border-color: #ff6b6b !important; }
   .gizli { visibility: hidden; }
-  .ekran-kutu { text-align: center; width: 100%; background: #121c33; border: 2px solid #00e5ff; border-radius: 20px; padding: 26px 18px; margin: auto; }
-  .ana-btn { background: linear-gradient(90deg, #00e5ff, #0088ff); color: #000; font-weight: bold; font-size: 16px; border: none; border-radius: 14px; padding: 15px; margin-top: 12px; width: 100%; }
+  .ekran-kutu { text-align: center; width: 100%; background: #121c33; border: 2px solid #00e5ff; border-radius: 20px; padding: 28px 18px; margin: auto; }
+  .ana-btn { background: linear-gradient(90deg, #00e5ff, #0088ff); color: #000; font-weight: bold; font-size: 17px; border: none; border-radius: 14px; padding: 16px; margin-top: 14px; width: 100%; }
   .ikincil-btn { background: rgba(0, 229, 255, 0.12); color: #00e5ff; border: 1px solid #00e5ff; font-weight: bold; font-size: 15px; border-radius: 14px; padding: 14px; margin-top: 10px; width: 100%; }
-  .mod-secim { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
-  .mod-btn { background: #182542; border: 1px solid #2e4575; color: #fff; padding: 14px; border-radius: 14px; font-size: 15px; font-weight: bold; text-align: left; display: flex; justify-content: space-between; align-items: center; }
-  .mod-btn span { font-size: 12px; color: #00e5ff; font-weight: normal; }
 </style>
 </head>
 <body>
 <div class="kapsayici">
   <div class="ekran-kutu" id="giris-ekrani">
-    <div style="font-size:38px; margin-bottom:6px;">🧠</div>
+    <div style="font-size:42px; margin-bottom:8px;">🧠</div>
     <h2 style="color:#00e5ff; margin:0 0 6px 0;">J.A.R.V.I.S Arena</h2>
-    <p id="hosgeldin-mesaj" style="color:#9bb0d3; font-size:14px; margin:0 0 14px 0;">Hoş geldin yarışmacı!</p>
-    <div class="rozet" style="display:inline-block; margin-bottom:14px;">🏆 Rekorun: <span id="rekor-goster">0</span> Puan</div>
-    <div class="mod-secim">
-      <button class="mod-btn" onclick="oyunuBaslat('hibrit')">🌐 Sınırsız Canlı Havuz <span>Binlerce Yeni Soru</span></button>
-      <button class="mod-btn" onclick="oyunuBaslat('yerel')">🇹🇷 Özel Türkçe Havuz <span>Seçme Sorular</span></button>
-    </div>
+    <p id="hosgeldin-mesaj" style="color:#9bb0d3; font-size:14px; margin:0 0 16px 0;">Hoş geldin yarışmacı!</p>
+    <div class="rozet" style="display:inline-block; margin-bottom:18px;">🏆 Rekorun: <span id="rekor-goster">0</span> Puan</div>
+    <button class="ana-btn" onclick="oyunuBaslat()">🚀 Yarışmaya Başla</button>
   </div>
   <div id="oyun-alani" style="display:none; flex-direction:column; flex:1; justify-content:space-between;">
     <div class="ust-panel">
@@ -60,7 +54,7 @@
     </div>
     <div class="soru-karti">
       <span class="kaynak-etiket" id="kaynak-etiket">Genel Kültür</span>
-      <div id="soru">Sorular hazırlanıyor...</div>
+      <div id="soru">Yeni sorular çekiliyor...</div>
     </div>
     <div class="jokerler" id="joker-panel">
       <button class="joker-btn" id="joker50" onclick="yuzdeElliKullan()">%50 Yarı Yarıya</button>
@@ -74,113 +68,11 @@
     <p id="final-puan" style="font-size:28px; font-weight:bold; color:#ffd700; margin:10px 0;"></p>
     <p id="yeni-rekor-etiket" style="color:#4eff9b; font-weight:bold; display:none; margin:6px 0;">🎉 YENİ KİŞİSEL REKOR!</p>
     <p id="yorum" style="color:#9bb0d3; font-size:14px; margin-bottom:18px;"></p>
-    <button class="ana-btn" onclick="oyunuBaslat(sonMod)">🔄 Yeniden Yarış</button>
+    <button class="ana-btn" onclick="oyunuBaslat()">🔄 Yeni Sorularla Yarış</button>
     <button class="ikincil-btn" onclick="skoruPaylas()">⚔️ Arkadaşına Meydan Oku</button>
-    <button class="ikincil-btn" style="border-color:#555; color:#9bb0d3;" onclick="anaMenuyeDon()">🏠 Ana Menü</button>
   </div>
 </div>
-<script>
-var tg = window.Telegram && window.Telegram.WebApp;
-if (tg) { tg.ready(); tg.expand(); }
-var kullaniciAdi = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user.first_name : "Yarışmacı";
-document.getElementById("hosgeldin-mesaj").innerText = "Hoş geldin, " + kullaniciAdi + "!";
-var enYuksekSkor = parseInt(localStorage.getItem("jarvis_rekor") || "0");
-document.getElementById("rekor-goster").innerText = enYuksekSkor;
-
-var yerelHavuz = [
-  {"s": "Güneş sistemindeki en büyük gezegen hangisidir?", "a": ["Satürn", "Jüpiter", "Neptün", "Uranüs"], "d": 1},
-  {"s": "İstiklal Marşı'nın bestecisi kimdir?", "a": ["Osman Zeki Üngör", "Mehmet Akif Ersoy", "Cemal Reşit Rey", "Münir Nurettin Selçuk"], "d": 0},
-  {"s": "Periyodik tabloda 'Au' simgesi hangi elementtir?", "a": ["Gümüş", "Bakır", "Altın", "Alüminyum"], "d": 2},
-  {"s": "Türkiye'nin yüzölçümü en büyük gölü hangisidir?", "a": ["Tuz Gölü", "Beyşehir Gölü", "Eğirdir Gölü", "Van Gölü"], "d": 3},
-  {"s": "Kızıl Gezegen olarak bilinen gezegen hangisidir?", "a": ["Venüs", "Mars", "Merkür", "Jüpiter"], "d": 1},
-  {"s": "Işık hızı saniyede yaklaşık kaç kilometredir?", "a": ["150.000 km", "300.000 km", "500.000 km", "1.000.000 km"], "d": 1},
-  {"s": "Mona Lisa tablosu hangi müzede sergilenmektedir?", "a": ["British Museum", "Prado Müzesi", "Louvre Müzesi", "Vatikan Müzesi"], "d": 2},
-  {"s": "İnsan vücudundaki en sert madde nedir?", "a": ["Uyluk kemiği", "Diş minesi", "Kafatası", "Tırnak"], "d": 1},
-  {"s": "Python programlama dilinin yaratıcısı kimdir?", "a": ["Guido van Rossum", "Linus Torvalds", "James Gosling", "Dennis Ritchie"], "d": 0},
-  {"s": "Hangisi yenilenebilir bir enerji kaynağı değildir?", "a": ["Güneş", "Rüzgar", "Doğalgaz", "Jeotermal"], "d": 2},
-  {"s": "Dünyanın en derin okyanus çukuru hangisidir?", "a": ["Java Çukuru", "Mariana Çukuru", "Tonga Çukuru", "Porto Riko Çukuru"], "d": 1},
-  {"s": "Fatih Sultan Mehmet İstanbul'u kaç yılında fethetmiştir?", "a": ["1453", "1071", "1299", "1923"], "d": 0},
-  {"s": "Hangi gezegenin halkaları en belirgindir?", "a": ["Mars", "Merkür", "Satürn", "Venüs"], "d": 2},
-  {"s": "Türkiye'nin en yüksek dağı hangisidir?", "a": ["Erciyes Dağı", "Uludağ", "Ağrı Dağı", "Kaçkar Dağı"], "d": 2},
-  {"s": "Uzaya çıkan ilk insan kimdir?", "a": ["Neil Armstrong", "Yuri Gagarin", "Buzz Aldrin", "Alan Shepard"], "d": 1},
-  {"s": "Dünyanın en uzun nehri hangisidir?", "a": ["Amazon", "Nil", "Mississippi", "Yangtze"], "d": 1},
-  {"s": "Hangi ülkenin başkenti Tokyo'dur?", "a": ["Çin", "Güney Kore", "Japonya", "Tayland"], "d": 2},
-  {"s": "İnsan kalbi kaç odacıktan oluşur?", "a": ["2", "3", "4", "5"], "d": 2},
-  {"s": "Telefonu icat eden bilim insanı kimdir?", "a": ["Nikola Tesla", "Thomas Edison", "Alexander Graham Bell", "Guglielmo Marconi"], "d": 2},
-  {"s": "Hangisi bir programlama dili değildir?", "a": ["Java", "C++", "HTML", "Ruby"], "d": 2},
-  {"s": "Türkiye'nin kaç coğrafi bölgesi vardır?", "a": ["5", "6", "7", "8"], "d": 2},
-  {"s": "Oda sıcaklığında sıvı halde bulunan metal hangisidir?", "a": ["Cıva", "Demir", "Çinko", "Kurşun"], "d": 0},
-  {"s": "Satrançta başlangıçta her oyuncunun kaç taşı vardır?", "a": ["12", "16", "18", "20"], "d": 1},
-  {"s": "Yerçekimi kanununu keşfeden bilim insanı kimdir?", "a": ["Albert Einstein", "Isaac Newton", "Galileo Galilei", "Stephen Hawking"], "d": 1},
-  {"s": "Hangi kıta hem kuzey hem güney yarım kürede yer alır?", "a": ["Avrupa", "Afrika", "Antarktika", "Avustralya"], "d": 1},
-  {"s": "Nobel ödülleri hangi ülkede verilmektedir?", "a": ["İsviçre", "İsveç", "Norveç", "Almanya"], "d": 1},
-  {"s": "Dünyanın en büyük okyanusu hangisidir?", "a": ["Atlas Okyanusu", "Hint Okyanusu", "Büyük Okyanus", "Arktik Okyanusu"], "d": 2},
-  {"s": "İnsan vücudunda kanı süzerek temizleyen organ hangisidir?", "a": ["Mide", "Böbrek", "Pankreas", "Dalak"], "d": 1},
-  {"s": "Güneş'e en yakın gezegen hangisidir?", "a": ["Venüs", "Mars", "Merkür", "Dünya"], "d": 2},
-  {"s": "Saf su deniz seviyesinde kaç derecede donar?", "a": ["-10°C", "0°C", "4°C", "10°C"], "d": 1},
-  {"s": "Avrupa Birliği'nin başkenti sayılan şehir hangisidir?", "a": ["Paris", "Berlin", "Brüksel", "Viyana"], "d": 2},
-  {"s": "Hangisi bir asal sayıdır?", "a": ["9", "15", "17", "21"], "d": 2},
-  {"s": "Osmanlı Devleti'nin kurucusu kimdir?", "a": ["Orhan Gazi", "Osman Bey", "Ertuğrul Gazi", "Yıldırım Bayezid"], "d": 1},
-  {"s": "DNA'nın açılımı nedir?", "a": ["Deoksiribonükleik Asit", "Ribonükleik Asit", "Dinamik Nükleer Asit", "Doğal Nükleik Asit"], "d": 0},
-  {"s": "Dünyanın en kalabalık ülkesi hangisidir?", "a": ["Çin", "ABD", "Hindistan", "Endonezya"], "d": 2},
-  {"s": "Basketbolda bir takım sahada kaç oyuncuyla yer alır?", "a": ["4", "5", "6", "7"], "d": 1},
-  {"s": "Hangi vitamin güneş ışığından sentezlenir?", "a": ["A Vitamini", "B12 Vitamini", "C Vitamini", "D Vitamini"], "d": 3},
-  {"s": "Türkiye'nin nüfus bakımından ikinci büyük şehri hangisidir?", "a": ["İzmir", "Ankara", "Bursa", "Antalya"], "d": 1},
-  {"s": "Ses uzay boşluğunda yayılır mı?", "a": ["Çok hızlı yayılır", "Hayır yayılmaz", "Sadece soğukta yayılır", "Sadece sıcakta yayılır"], "d": 1},
-  {"s": "Kürk Mantolu Madonna romanının yazarı kimdir?", "a": ["Yaşar Kemal", "Sabahattin Ali", "Orhan Pamuk", "Ahmet Hamdi Tanpınar"], "d": 1},
-  {"s": "Tarihte sıfırı ilk kez kullanan uygarlık hangisidir?", "a": ["Mısırlılar", "Hintliler", "Romalılar", "Yunanlar"], "d": 1},
-  {"s": "Suç ve Ceza romanının yazarı kimdir?", "a": ["Tolstoy", "Dostoyevski", "Çehov", "Gogol"], "d": 1},
-  {"s": "Hangi elementin kimyasal simgesi 'Fe'dir?", "a": ["Flor", "Demir", "Fosfor", "Fermiyum"], "d": 1},
-  {"s": "Dünyanın en küçük yüzölçümüne sahip ülkesi hangisidir?", "a": ["Monako", "Vatikan", "San Marino", "Malta"], "d": 1},
-  {"s": "Çanakkale Savaşı hangi yılda gerçekleşmiştir?", "a": ["1914", "1915", "1918", "1920"], "d": 1},
-  {"s": "İnsan gözünde ışığa duyarlı tabaka hangisidir?", "a": ["Kornea", "Retina", "İris", "Göz bebeği"], "d": 1},
-  {"s": "İlk modern olimpiyat oyunları hangi şehirde yapılmıştır?", "a": ["Paris", "Atina", "Londra", "Roma"], "d": 1},
-  {"s": "Hangi hayvan kış uykusuna yatmaz?", "a": ["Ayı", "Kirpi", "Kurt", "Yarasa"], "d": 2},
-  {"s": "Türkiye'nin ilk yerli otomobilinin adı nedir?", "a": ["Devrim", "Anadol", "TOGG", "Şahin"], "d": 2},
-  {"s": "Güneş ışınları Dünya'ya yaklaşık kaç dakikada ulaşır?", "a": ["1 dakika", "8 dakika", "24 dakika", "60 dakika"], "d": 1}
-];
-async function cevirTR(metin) {
-  try {
-    var url = "https://googleapis.com" + encodeURIComponent(metin);
-    var res = await fetch(url);
-    var data = await res.json();
-    return data[0].map(function(x) { return x[0]; }).join("");
-  } catch (e) { return metin; }
-}
-function htmlCoz(html) {
-  var txt = document.createElement("textarea");
-  txt.innerHTML = html;
-  return txt.value;
-}
-async function canliSorulariGetir() {
-  try {
-    var controller = new AbortController();
-    setTimeout(function() { controller.abort(); }, 4500);
-    var res = await fetch("https://opentdb.com", { signal: controller.signal });
-    var data = await res.json();
-    if (!data.results || data.results.length < 10) throw new Error("Yetersiz");
-    return await Promise.all(data.results.map(async function(item) {
-      var soruEn = htmlCoz(item.question);
-      var dogruEn = htmlCoz(item.correct_answer);
-      var yanlisEn = item.incorrect_answers.map(htmlCoz);
-      var tumEn = [dogruEn].concat(yanlisEn);
-      var cevrilmis = await Promise.all([cevirTR(soruEn)].concat(tumEn.map(cevirTR)));
-      var dogruTr = cevrilmis[1];
-      var siklarTr = cevrilmis.slice(1).sort(function() { return 0.5 - Math.random(); });
-      return { s: cevrilmis[0], a: siklarTr, d: siklarTr.indexOf(dogruTr), kat: "🌐 Canlı Soru" };
-    }));
-  } catch (e) { return yerelSorulariGetir(); }
-}
-function yerelSorulariGetir() {
-  var gorulen = JSON.parse(localStorage.getItem("jarvis_gorulen_v2") || "[]");
-  var kalan = [];
-  for (var i = 0; i < yerelHavuz.length; i++) { if (gorulen.indexOf(i) === -1) kalan.push(i); }
-  if (kalan.length < 10) { gorulen = []; kalan = yerelHavuz.map(function(_, idx) { return idx; }); }
-  kalan.sort(function() { return 0.5 - Math.random(); });
-  var secilen = kalan.slice(0, 10);
-  localStorage.setItem("jarvis_gorulen_v2", JSON.stringify(gorulen.concat(secilen)));
-  return secilen.map(function(idx) { return Object.assign({}, yerelHavuz[idx], { kat: "🇹🇷 Genel Kültür" }); });
-}
+<script src="sorular.js"></script>
 var audioCtx = null;
 function sesCal(tip) {
   try {
@@ -194,13 +86,11 @@ function sesCal(tip) {
     else { osc.type = 'sine'; osc.frequency.setValueAtTime(880, t); gain.gain.setValueAtTime(0.12, t); gain.gain.exponentialRampToValueAtTime(0.01, t + 0.15); osc.start(t); osc.stop(t + 0.15); }
   } catch (e) {}
 }
-var sorular = [], indeks = 0, puan = 0, seri = 0, kilit = false, kalanSure = 15, zamanlayici = null, sonMod = 'hibrit';
-function anaMenuyeDon() { clearInterval(zamanlayici); document.getElementById("oyun-alani").style.display = "none"; document.getElementById("sonuc").style.display = "none"; document.getElementById("giris-ekrani").style.display = "block"; document.getElementById("rekor-goster").innerText = enYuksekSkor; }
-async function oyunuBaslat(mod) {
-  sonMod = mod; document.getElementById("giris-ekrani").style.display = "none"; document.getElementById("sonuc").style.display = "none"; document.getElementById("oyun-alani").style.display = "flex";
-  document.getElementById("soru").innerText = "Yeni sorular yükleniyor..."; document.getElementById("siklar").innerHTML = "";
-  sorular = (mod === 'hibrit') ? await canliSorulariGetir() : yerelSorulariGetir();
-  indeks = 0; puan = 0; seri = 0;
+var sorular = [], indeks = 0, puan = 0, seri = 0, kilit = false, kalanSure = 15, zamanlayici = null;
+async function oyunuBaslat() {
+  document.getElementById("giris-ekrani").style.display = "none"; document.getElementById("sonuc").style.display = "none"; document.getElementById("oyun-alani").style.display = "flex";
+  document.getElementById("soru").innerText = "Yepyeni sorular hazırlanıyor..."; document.getElementById("siklar").innerHTML = "";
+  sorular = await sorulariHazirla(); indeks = 0; puan = 0; seri = 0;
   document.getElementById("joker50").disabled = false; document.getElementById("jokerSure").disabled = false; document.getElementById("jokerPas").disabled = false;
   komboGuncelle(); soruGoster();
 }
@@ -226,7 +116,7 @@ function cevapKontrol(secilen, btn) {
 function sonrakiAdim() { indeks++; if (indeks < sorular.length) soruGoster(); else bitir(); }
 function yuzdeElliKullan() { if (kilit) return; document.getElementById("joker50").disabled = true; sesCal('joker'); var dogru = sorular[indeks].d, butonlar = document.getElementById("siklar").children, yanlislar = [0, 1, 2, 3].filter(function(i) { return i !== dogru; }).sort(function() { return 0.5 - Math.random(); }); butonlar[yanlislar[0]].classList.add("gizli"); butonlar[yanlislar[1]].classList.add("gizli"); }
 function ekSureKullan() { if (kilit) return; document.getElementById("jokerSure").disabled = true; sesCal('joker'); kalanSure += 15; sureGuncelle(); }
-function pasGecKullan() { if (kilit) return; kilit = true; clearInterval(zamanlayici); document.getElementById("jokerPas").disabled = true; sesCal('joker'); sorular[indeks] = Object.assign({}, yerelHavuz[Math.floor(Math.random() * yerelHavuz.length)], { kat: "⏭️ Yedek Soru" }); soruGoster(); }
+function pasGecKullan() { if (kilit) return; kilit = true; clearInterval(zamanlayici); document.getElementById("jokerPas").disabled = true; sesCal('joker'); sorular[indeks] = Object.assign({}, yedekHavuz[Math.floor(Math.random() * yedekHavuz.length)], { kat: "⏭️ Yedek Soru" }); soruGoster(); }
 function bitir() {
   clearInterval(zamanlayici); sesCal('dogru'); document.getElementById("oyun-alani").style.display = "none"; document.getElementById("sonuc").style.display = "block"; document.getElementById("final-puan").innerText = puan + " Puan";
   var yeniRekor = false; if (puan > enYuksekSkor) { enYuksekSkor = puan; localStorage.setItem("jarvis_rekor", enYuksekSkor); yeniRekor = true; }
