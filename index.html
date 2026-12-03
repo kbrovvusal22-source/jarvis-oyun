@@ -40,7 +40,7 @@
     <h2 style="color:#00e5ff; margin:0 0 6px 0;">J.A.R.V.I.S Arena</h2>
     <p id="hosgeldin-mesaj" style="color:#9bb0d3; font-size:14px; margin:0 0 16px 0;">Hoş geldin yarışmacı!</p>
     <div class="rozet" style="display:inline-block; margin-bottom:18px;">🏆 Rekorun: <span id="rekor-goster">0</span> Puan</div><div class="rozet" id="havuz-durum" style="display:inline-block; margin-bottom:18px; margin-left:6px;">📊 Yükleniyor...</div>
-    <button class="ana-btn" onclick="oyunuBaslat()">🚀 Yarışmaya Başla</button>
+    <button class="ana-btn" onclick="oyunuBaslat()">🚀 Yarışmaya Başla</button><button class="ikincil-btn" onclick="liderlikAc()">🏆 Liderlik Tablosu</button>
   </div>
   <div id="oyun-alani" style="display:none; flex-direction:column; flex:1; justify-content:space-between;">
     <div class="ust-panel">
@@ -69,7 +69,12 @@
     <p id="yeni-rekor-etiket" style="color:#4eff9b; font-weight:bold; display:none; margin:6px 0;">🎉 YENİ KİŞİSEL REKOR!</p>
     <p id="yorum" style="color:#9bb0d3; font-size:14px; margin-bottom:18px;"></p>
     <button class="ana-btn" onclick="oyunuBaslat()">🔄 Yeni Sorularla Yarış</button>
-    <button class="ikincil-btn" onclick="skoruPaylas()">⚔️ Arkadaşına Meydan Oku</button>
+    <button class="ikincil-btn" onclick="liderlikAc()">🏆 Liderlik Tablosu</button>
+  </div>
+  <div class="ekran-kutu" id="liderlik-ekrani" style="display:none;">
+    <h2 style="color:#ffd700; margin-top:0;">🏆 Liderlik Tablosu</h2>
+    <div id="liderlik-liste" style="text-align:left; max-height:300px; overflow-y:auto; margin:14px 0; display:flex; flex-direction:column; gap:8px;">Yükleniyor...</div>
+    <button class="ana-btn" onclick="liderlikKapat()">🔙 Geri Dön</button>
   </div>
 </div>
 <script src="sorular.js"></script>
@@ -175,9 +180,80 @@ function pasGecKullan() { if (kilit) return; kilit = true; clearInterval(zamanla
 function bitir() {
   clearInterval(zamanlayici); sesCal('dogru'); document.getElementById("oyun-alani").style.display = "none"; document.getElementById("sonuc").style.display = "block"; document.getElementById("final-puan").innerText = puan + " Puan";
   var yeniRekor = false; if (puan > enYuksekSkor) { enYuksekSkor = puan; localStorage.setItem("jarvis_rekor", enYuksekSkor); yeniRekor = true; }
-  document.getElementById("yeni-rekor-etiket").style.display = yeniRekor ? "block" : "none";
+  document.getElementById("yeni-rekor-etiket").style.display = yeniRekor ? "block" : "none"; skorKaydetBulut(kullaniciAdi, puan, dogruSayisi);
   document.getElementById("yorum").innerText = puan >= 1300 ? "Efsanevi! J.A.R.V.I.S seviyesinde bilgi birikimi!" : "Harika yarıştın! Tekrar deneyip rekorunu geliştirebilirsin.";
 }
+
+var LIDERLIK_URL = "https://kvdb.io";
+var sonEkran = "giris-ekrani";
+
+async function skorKaydetBulut(isim, yeniSkor, dogru) {
+  var liste = JSON.parse(localStorage.getItem("jarvis_liderlik_yedek") || "[]");
+  try {
+    var res = await fetch(LIDERLIK_URL);
+    if (res.ok) {
+      var data = await res.json();
+      if (Array.isArray(data)) liste = data;
+    }
+  } catch (e) {}
+
+  var bul = liste.find(function(x) { return x.ad === isim; });
+  if (bul) {
+    if (yeniSkor > bul.puan) { bul.puan = yeniSkor; bul.dogru = dogru; }
+  } else {
+    liste.push({ ad: isim, puan: yeniSkor, dogru: dogru });
+  }
+  liste.sort(function(a, b) { return b.puan - a.puan; });
+  liste = liste.slice(0, 15);
+  localStorage.setItem("jarvis_liderlik_yedek", JSON.stringify(liste));
+
+  try {
+    await fetch(LIDERLIK_URL, { method: "POST", body: JSON.stringify(liste) });
+  } catch (e) {}
+}
+
+async function liderlikAc() {
+  sonEkran = (document.getElementById("sonuc").style.display === "block") ? "sonuc" : "giris-ekrani";
+  document.getElementById("giris-ekrani").style.display = "none";
+  document.getElementById("sonuc").style.display = "none";
+  document.getElementById("liderlik-ekrani").style.display = "block";
+  var kutu = document.getElementById("liderlik-liste");
+  kutu.innerHTML = "<p style='text-align:center; color:#9bb0d3;'>Sıralama yükleniyor...</p>";
+
+  var liste = JSON.parse(localStorage.getItem("jarvis_liderlik_yedek") || "[]");
+  try {
+    var res = await fetch(LIDERLIK_URL);
+    if (res.ok) {
+      var data = await res.json();
+      if (Array.isArray(data) && data.length > 0) {
+        liste = data;
+        localStorage.setItem("jarvis_liderlik_yedek", JSON.stringify(liste));
+      }
+    }
+  } catch (e) {}
+
+  if (liste.length === 0) {
+    kutu.innerHTML = "<p style='text-align:center; color:#9bb0d3;'>Henüz kayıtlı skor yok. İlk rekoru sen kır!</p>";
+    return;
+  }
+
+  kutu.innerHTML = "";
+  var madalyalar = ["🥇", "🥈", "🥉"];
+  liste.slice(0, 10).forEach(function(item, idx) {
+    var sira = madalyalar[idx] || ("#" + (idx + 1));
+    var benMiyim = (item.ad === kullaniciAdi);
+    var satir = document.createElement("div");
+    satir.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border-radius:12px; background:" + (benMiyim ? "rgba(0,229,255,0.18)" : "#182542") + "; border:1px solid " + (benMiyim ? "#00e5ff" : "#2e4575") + ";";
+    satir.innerHTML = "<span><b>" + sira + " " + item.ad + "</b> <small style='color:#9bb0d3;'>(" + (item.dogru || 0) + "/10)</small></span><span style='color:#ffd700; font-weight:bold;'>" + item.puan + " P</span>";
+    kutu.appendChild(satir);
+  });
+}
+
+function liderlikKapat() {
+  document.getElementById("liderlik-ekrani").style.display = "none";
+  document.getElementById(sonEkran).style.display = "block";
+}
+
 function skoruPaylas() {
   var mesaj = "🧠 J.A.R.V.I.S Bilgi Arenası'nda " + puan + " puan yaptım! Beni geçebilir misin?";
   if (tg && tg.switchInlineQuery) { tg.switchInlineQuery(mesaj); } else { navigator.clipboard && navigator.clipboard.writeText(mesaj); alert("Skor kopyalandı: " + mesaj); }
