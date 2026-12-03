@@ -39,7 +39,7 @@
     <div style="font-size:42px; margin-bottom:8px;">🧠</div>
     <h2 style="color:#00e5ff; margin:0 0 6px 0;">J.A.R.V.I.S Arena</h2>
     <p id="hosgeldin-mesaj" style="color:#9bb0d3; font-size:14px; margin:0 0 16px 0;">Hoş geldin yarışmacı!</p>
-    <div class="rozet" style="display:inline-block; margin-bottom:18px;">🏆 Rekorun: <span id="rekor-goster">0</span> Puan</div>
+    <div class="rozet" style="display:inline-block; margin-bottom:18px;">🏆 Rekorun: <span id="rekor-goster">0</span> Puan</div><div class="rozet" id="havuz-durum" style="display:inline-block; margin-bottom:18px; margin-left:6px;">📊 Yükleniyor...</div>
     <button class="ana-btn" onclick="oyunuBaslat()">🚀 Yarışmaya Başla</button>
   </div>
   <div id="oyun-alani" style="display:none; flex-direction:column; flex:1; justify-content:space-between;">
@@ -93,43 +93,41 @@ async function tekSeferdeCevir(blok) {
   var res = await fetch(url); var data = await res.json();
   return data[0].map(function(x) { return x[0]; }).join("");
 }
-async function sorulariHazirla() {
-  var gecmis = JSON.parse(localStorage.getItem("jarvis_gecmis_sorular") || "[]");
-  var secilenler = [];
-  try {
-    var controller = new AbortController(); setTimeout(function() { controller.abort(); }, 7000);
-    var res = await fetch("https://opentdb.com", { signal: controller.signal });
-    var data = await res.json();
-    if (data && data.results && data.results.length > 0) {
-      var yeniAdaylar = data.results.filter(function(item) { return gecmis.indexOf(item.question) === -1; }).slice(0, 10);
-      for (var i = 0; i < yeniAdaylar.length; i++) {
-        var item = yeniAdaylar[i];
-        var birlesik = [htmlCoz(item.question), htmlCoz(item.correct_answer)].concat(item.incorrect_answers.map(htmlCoz)).join(" ### ");
-        var ceviri = await tekSeferdeCevir(birlesik);
-        var parcalar = ceviri.split("###").map(function(p) { return p.trim(); });
-        if (parcalar.length === 5) {
-          var dogruTr = parcalar[1];
-          var siklarTr = [parcalar[1], parcalar[2], parcalar[3], parcalar[4]].sort(function() { return 0.5 - Math.random(); });
-          secilenler.push({ s: parcalar[0], a: siklarTr, d: siklarTr.indexOf(dogruTr), kat: "🌐 Canlı Soru" });
-          gecmis.push(item.question);
-        }
-      }
-      if (gecmis.length > 500) gecmis = gecmis.slice(-300);
-      localStorage.setItem("jarvis_gecmis_sorular", JSON.stringify(gecmis));
-    }
-  } catch (e) {}
-  if (secilenler.length < 10) {
-    var yerelKalan = yedekHavuz.filter(function(y) { return gecmis.indexOf(y.s) === -1; });
-    if (yerelKalan.length < 10) yerelKalan = yedekHavuz.slice();
-    yerelKalan.sort(function() { return 0.5 - Math.random(); });
-    for (var j = 0; j < (10 - secilenler.length) && j < yerelKalan.length; j++) {
-      secilenler.push(Object.assign({}, yerelKalan[j], { kat: "🇹🇷 Özel Havuz" }));
-      gecmis.push(yerelKalan[j].s);
-    }
-    localStorage.setItem("jarvis_gecmis_sorular", JSON.stringify(gecmis));
-  }
-  return secilenler;
+function siklariKaristir(soruObj) {
+  var dogruMetin = soruObj.a[soruObj.d];
+  var karisik = soruObj.a.slice().sort(function() { return 0.5 - Math.random(); });
+  return { s: soruObj.s, a: karisik, d: karisik.indexOf(dogruMetin), kat: "🧠 J.A.R.V.I.S Havuz" };
 }
+
+function havuzDurumuGuncelle() {
+  var cozulen = JSON.parse(localStorage.getItem("jarvis_cozulen_v3") || "[]");
+  var toplam = yedekHavuz.length;
+  var el = document.getElementById("havuz-durum");
+  if (el) el.innerText = "📊 Çözülen: " + cozulen.length + " / " + toplam + " Soru";
+}
+setTimeout(havuzDurumuGuncelle, 200);
+
+async function sorulariHazirla() {
+  var cozulen = JSON.parse(localStorage.getItem("jarvis_cozulen_v3") || "[]");
+  var kalan = yedekHavuz.filter(function(item) { return cozulen.indexOf(item.s) === -1; });
+
+  if (kalan.length < 10) {
+    cozulen = [];
+    kalan = yedekHavuz.slice();
+  }
+
+  kalan.sort(function() { return 0.5 - Math.random(); });
+  var secilen = kalan.slice(0, 10);
+
+  for (var i = 0; i < secilen.length; i++) {
+    cozulen.push(secilen[i].s);
+  }
+  localStorage.setItem("jarvis_cozulen_v3", JSON.stringify(cozulen));
+  havuzDurumuGuncelle();
+
+  return secilen.map(siklariKaristir);
+}
+
 var audioCtx = null;
 function sesCal(tip) {
   try {
