@@ -73,6 +73,63 @@
   </div>
 </div>
 <script src="sorular.js"></script>
+<script>
+var tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+var kullaniciAdi = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user.first_name : "Yarışmacı";
+document.getElementById("hosgeldin-mesaj").innerText = "Hoş geldin, " + kullaniciAdi + "!";
+var enYuksekSkor = parseInt(localStorage.getItem("jarvis_rekor") || "0");
+document.getElementById("rekor-goster").innerText = enYuksekSkor;
+var yedekHavuz = (typeof havuz !== "undefined" && Array.isArray(havuz)) ? havuz : [
+  {"s": "Güneş sistemindeki en büyük gezegen hangisidir?", "a": ["Satürn", "Jüpiter", "Neptün", "Uranüs"], "d": 1},
+  {"s": "İstiklal Marşı bestecisi kimdir?", "a": ["Osman Zeki Üngör", "Mehmet Akif Ersoy", "Cemal Reşit Rey", "Münir Nurettin Selçuk"], "d": 0},
+  {"s": "Periyodik tabloda Au simgesi hangi elementtir?", "a": ["Gümüş", "Bakır", "Altın", "Alüminyum"], "d": 2},
+  {"s": "Türkiye yüzölçümü en büyük gölü hangisidir?", "a": ["Tuz Gölü", "Beyşehir Gölü", "Eğirdir Gölü", "Van Gölü"], "d": 3},
+  {"s": "Kızıl Gezegen olarak bilinen gezegen hangisidir?", "a": ["Venüs", "Mars", "Merkür", "Jüpiter"], "d": 1}
+];
+function htmlCoz(html) { var txt = document.createElement("textarea"); txt.innerHTML = html; return txt.value; }
+async function tekSeferdeCevir(blok) {
+  var url = "https://googleapis.com" + encodeURIComponent(blok);
+  var res = await fetch(url); var data = await res.json();
+  return data[0].map(function(x) { return x[0]; }).join("");
+}
+async function sorulariHazirla() {
+  var gecmis = JSON.parse(localStorage.getItem("jarvis_gecmis_sorular") || "[]");
+  var secilenler = [];
+  try {
+    var controller = new AbortController(); setTimeout(function() { controller.abort(); }, 7000);
+    var res = await fetch("https://opentdb.com", { signal: controller.signal });
+    var data = await res.json();
+    if (data && data.results && data.results.length > 0) {
+      var yeniAdaylar = data.results.filter(function(item) { return gecmis.indexOf(item.question) === -1; }).slice(0, 10);
+      for (var i = 0; i < yeniAdaylar.length; i++) {
+        var item = yeniAdaylar[i];
+        var birlesik = [htmlCoz(item.question), htmlCoz(item.correct_answer)].concat(item.incorrect_answers.map(htmlCoz)).join(" ### ");
+        var ceviri = await tekSeferdeCevir(birlesik);
+        var parcalar = ceviri.split("###").map(function(p) { return p.trim(); });
+        if (parcalar.length === 5) {
+          var dogruTr = parcalar[1];
+          var siklarTr = [parcalar[1], parcalar[2], parcalar[3], parcalar[4]].sort(function() { return 0.5 - Math.random(); });
+          secilenler.push({ s: parcalar[0], a: siklarTr, d: siklarTr.indexOf(dogruTr), kat: "🌐 Canlı Soru" });
+          gecmis.push(item.question);
+        }
+      }
+      if (gecmis.length > 500) gecmis = gecmis.slice(-300);
+      localStorage.setItem("jarvis_gecmis_sorular", JSON.stringify(gecmis));
+    }
+  } catch (e) {}
+  if (secilenler.length < 10) {
+    var yerelKalan = yedekHavuz.filter(function(y) { return gecmis.indexOf(y.s) === -1; });
+    if (yerelKalan.length < 10) yerelKalan = yedekHavuz.slice();
+    yerelKalan.sort(function() { return 0.5 - Math.random(); });
+    for (var j = 0; j < (10 - secilenler.length) && j < yerelKalan.length; j++) {
+      secilenler.push(Object.assign({}, yerelKalan[j], { kat: "🇹🇷 Özel Havuz" }));
+      gecmis.push(yerelKalan[j].s);
+    }
+    localStorage.setItem("jarvis_gecmis_sorular", JSON.stringify(gecmis));
+  }
+  return secilenler;
+}
 var audioCtx = null;
 function sesCal(tip) {
   try {
