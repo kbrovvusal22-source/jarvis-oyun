@@ -36,18 +36,9 @@
   .gizli { opacity: 0.15 !important; pointer-events: none; transform: scale(0.97); }
   @keyframes ucusPuan { 0% { opacity: 1; transform: translateY(0) scale(0.9); } 100% { opacity: 0; transform: translateY(-38px) scale(1.15); } }
   .puan-ucus { position: absolute; right: 16px; top: -10px; background: linear-gradient(90deg, #ffd700, #ff9800); color: #070b14; font-weight: 900; font-size: 13px; padding: 3px 10px; border-radius: 12px; pointer-events: none; animation: ucusPuan 1s forwards ease-out; box-shadow: 0 4px 12px rgba(255, 215, 0, 0.5); z-index: 10; }
-  .ekran-kutu { text-align: center; width: 100%; background: linear-gradient(165deg, rgba(20, 36, 68, 0.88), rgba(9, 17, 34, 0.95)); backdrop-filter: blur(16px); border: 1.5px solid rgba(0, 229, 255, 0.45); border-radius: 24px; padding: 24px 16px; margin: auto; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.15); animation: soruGelis 0.4s ease; }
-  .ana-btn { background: linear-gradient(135deg, #00e5ff 0%, #0077ff 100%); color: #040914; font-weight: 900; font-size: 16px; letter-spacing: 0.4px; border: none; border-radius: 16px; padding: 15px; margin-top: 12px; width: 100%; box-shadow: 0 6px 20px rgba(0, 180, 255, 0.4), inset 0 1px 1px rgba(255,255,255,0.5); cursor: pointer; transition: transform 0.15s, box-shadow 0.2s; }
-  .ana-btn:active { transform: scale(0.97); }
-  .ikincil-btn { background: rgba(0, 229, 255, 0.08); color: #00e5ff; border: 1px solid rgba(0, 229, 255, 0.4); font-weight: 700; font-size: 14px; border-radius: 16px; padding: 13px; margin-top: 9px; width: 100%; cursor: pointer; transition: transform 0.15s, background 0.2s; }
-  .ikincil-btn:active { transform: scale(0.97); background: rgba(0, 229, 255, 0.16); }
-  .ucuncul-btn { background: rgba(255, 255, 255, 0.05); color: #9bb0d3; border: 1px solid rgba(155, 176, 211, 0.25); font-weight: 700; font-size: 14px; border-radius: 16px; padding: 12px; margin-top: 9px; width: 100%; cursor: pointer; transition: transform 0.15s; }
-  .ucuncul-btn:active { transform: scale(0.97); }
-  .istatistik-grup { display: flex; justify-content: center; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-  .stat-hap { background: rgba(11, 22, 44, 0.85); border: 1px solid rgba(0, 229, 255, 0.3); padding: 7px 12px; border-radius: 14px; font-size: 12px; font-weight: 800; color: #e2f1ff; box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }
-  .ozet-kutu { display: flex; justify-content: space-around; background: rgba(10, 20, 40, 0.75); border: 1px solid rgba(0, 229, 255, 0.25); border-radius: 16px; padding: 10px; margin: 12px 0 16px; }
-  .ozet-oge { font-size: 11px; color: #8da4cc; }
-  .ozet-oge b { display: block; font-size: 16px; color: #00e5ff; margin-top: 2px; }
+  .ekran-kutu { text-align: center; width: 100%; background: #121c33; border: 2px solid #00e5ff; border-radius: 20px; padding: 28px 18px; margin: auto; }
+  .ana-btn { background: linear-gradient(90deg, #00e5ff, #0088ff); color: #000; font-weight: bold; font-size: 17px; border: none; border-radius: 14px; padding: 16px; margin-top: 14px; width: 100%; }
+  .ikincil-btn { background: rgba(0, 229, 255, 0.12); color: #00e5ff; border: 1px solid #00e5ff; font-weight: bold; font-size: 15px; border-radius: 14px; padding: 14px; margin-top: 10px; width: 100%; }
   .kat-secici { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 14px; }
   .kat-btn { background: rgba(0, 229, 255, 0.08); border: 1px solid rgba(0, 229, 255, 0.35); color: #9bb0d3; padding: 6px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; cursor: pointer; }
   .kat-btn.aktif { background: #00e5ff; color: #070b14; border-color: #00e5ff; }
@@ -65,46 +56,15 @@
   .madalya-svg { width: 44px; height: 44px; margin: 0 auto 4px; display: block; filter: grayscale(100%) brightness(0.65); transition: filter 0.3s; }
   .basarim.acik .madalya-svg { filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65)); }
   #rozet-bilgi { font-size: 11px; color: #7f9cf5; margin-top: 10px; min-height: 16px; font-weight: 500; }
-
-  @keyframes donusSag { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-  @keyframes donusSol { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-  @keyframes surekliParlama { 0% { left: -120%; } 100% { left: 180%; } }
-  @keyframes elmasNabiz { 0%, 100% { box-shadow: 0 0 14px rgba(0, 240, 255, 0.35), inset 0 1px 2px rgba(255,255,255,0.4); } 50% { box-shadow: 0 0 24px rgba(0, 240, 255, 0.7), inset 0 1px 3px rgba(255,255,255,0.6); } }
-  @keyframes altinNabiz { 0%, 100% { box-shadow: 0 0 12px rgba(255, 200, 0, 0.25), inset 0 1px 2px rgba(255,255,255,0.3); } 50% { box-shadow: 0 0 20px rgba(255, 200, 0, 0.55), inset 0 1px 3px rgba(255,255,255,0.5); } }
-  body { background: radial-gradient(circle at 50% 0%, #13284c 0%, #070c18 65%, #04070f 100%) !important; }
-  .ekran-kutu { background: linear-gradient(165deg, rgba(18, 34, 64, 0.92), rgba(8, 15, 30, 0.96)) !important; backdrop-filter: blur(18px); border: 1.5px solid rgba(0, 229, 255, 0.5) !important; border-radius: 26px !important; padding: 22px 16px !important; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.18) !important; }
-  .reaktor-kapsul { position: relative; width: 68px; height: 68px; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; }
-  .reaktor-dis { position: absolute; width: 68px; height: 68px; animation: donusSag 10s linear infinite; }
-  .reaktor-ic { position: absolute; width: 46px; height: 46px; animation: donusSol 6s linear infinite; }
-  .canli-rozet { display: inline-flex; align-items: center; gap: 5px; background: rgba(0, 229, 255, 0.1); border: 1px solid rgba(0, 229, 255, 0.35); color: #00e5ff; font-size: 10px; font-weight: 800; letter-spacing: 1px; padding: 3px 10px; border-radius: 20px; margin-bottom: 6px; }
-  .canli-nokta { width: 6px; height: 6px; border-radius: 50%; background: #00ff88; box-shadow: 0 0 8px #00ff88; }
-  .istatistik-grup { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 16px; }
-  .stat-kart { background: linear-gradient(145deg, rgba(15, 30, 58, 0.9), rgba(9, 18, 36, 0.95)); border: 1px solid rgba(0, 229, 255, 0.3); border-radius: 16px; padding: 10px 8px; text-align: center; box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }
-  .stat-baslik { font-size: 10px; color: #7e98c4; text-transform: uppercase; letter-spacing: 0.6px; display: block; margin-bottom: 3px; }
-  .stat-deger { font-size: 15px; font-weight: 900; color: #fff; }
-  .basarim.acik { animation: altinNabiz 2.8s infinite ease-in-out !important; }
-  .basarim.elmas.acik { animation: elmasNabiz 2.8s infinite ease-in-out !important; }
-  .basarim.acik::before { content: ""; position: absolute; top: -50%; left: -120%; width: 55%; height: 200%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent); transform: skewX(-25deg); animation: surekliParlama 2.6s linear infinite !important; pointer-events: none; }
-  .ucuncul-btn { background: rgba(255, 255, 255, 0.06); color: #a3b8dc; border: 1px solid rgba(163, 184, 220, 0.3); font-weight: 700; font-size: 14px; border-radius: 14px; padding: 12px; margin-top: 9px; width: 100%; cursor: pointer; }
-  .ozet-kutu { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: rgba(9, 18, 36, 0.85); border: 1px solid rgba(0, 229, 255, 0.3); border-radius: 16px; padding: 12px; margin: 12px 0 16px; }
-  .ozet-oge { font-size: 11px; color: #8da4cc; }
-  .ozet-oge b { display: block; font-size: 18px; color: #00e5ff; margin-top: 2px; }
 </style>
 </head>
 <body>
 <div class="kapsayici">
   <div class="ekran-kutu" id="giris-ekrani">
-    <div class="reaktor-kapsul">
-      <svg class="reaktor-dis" viewBox="0 0 68 68"><circle cx="34" cy="34" r="30" fill="none" stroke="#00e5ff" stroke-width="2" stroke-dasharray="16 8 4 8" opacity="0.85"/></svg>
-      <svg class="reaktor-ic" viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" fill="rgba(0,229,255,0.12)" stroke="#00ff88" stroke-width="1.8" stroke-dasharray="10 6"/><polygon points="23,11 33,23 23,35 13,23" fill="#00e5ff"/></svg>
-    </div>
-    <div class="canli-rozet"><span class="canli-nokta"></span>SİBER BİLGİ ARENASI</div>
-    <h2 style="color:#fff; text-shadow: 0 0 16px rgba(0,229,255,0.65); margin:0 0 4px 0; font-size:23px; letter-spacing:0.8px;">J.A.R.V.İ.S ARENA</h2>
-    <p id="hosgeldin-mesaj" style="color:#8da4cc; font-size:13px; margin:0;">Hoş geldin yarışmacı!</p>
-    <div class="istatistik-grup">
-      <div class="stat-kart"><span class="stat-baslik">🏆 Kişisel Rekor</span><span class="stat-deger" style="color:#ffd700;"><span id="rekor-goster">0</span> P</span></div>
-      <div class="stat-kart"><span class="stat-baslik">📊 Soru İlerlemesi</span><span class="stat-deger" id="havuz-durum" style="font-size:13px;">Yükleniyor...</span></div>
-    </div>
+    <div style="font-size:42px; margin-bottom:8px;">🧠</div>
+    <h2 style="color:#00e5ff; margin:0 0 6px 0;">J.A.R.V.I.S Arena</h2>
+    <p id="hosgeldin-mesaj" style="color:#9bb0d3; font-size:14px; margin:0 0 16px 0;">Hoş geldin yarışmacı!</p>
+    <div class="rozet" style="display:inline-block; margin-bottom:18px;">🏆 Rekorun: <span id="rekor-goster">0</span> Puan</div><div class="rozet" id="havuz-durum" style="display:inline-block; margin-bottom:18px; margin-left:6px;">📊 Yükleniyor...</div>
     <div class="kat-secici" id="kat-secici">
       <button class="kat-btn aktif" onclick="kategoriSec('Tümü', this)">🌐 Tümü</button>
       <button class="kat-btn" onclick="kategoriSec('Bilim', this)">🔬 Bilim</button>
@@ -113,8 +73,7 @@
       <button class="kat-btn" onclick="kategoriSec('Kültür & Sanat', this)">🎨 Kültür</button>
       <button class="kat-btn" onclick="kategoriSec('Genel Kültür', this)">💡 Genel</button>
     </div>
-    <button class="ana-btn" onclick="oyunuBaslat()">🚀 Yarışmaya Başla</button>
-    <button class="ikincil-btn" onclick="liderlikAc()">🏆 Liderlik Tablosu</button>
+    <button class="ana-btn" onclick="oyunuBaslat()">🚀 Yarışmaya Başla</button><button class="ikincil-btn" onclick="liderlikAc()">🏆 Liderlik Tablosu</button>
     <div class="rozet-kutu" id="rozet-panel"></div><div id="rozet-bilgi">Detay için bir madalyaya dokun</div>
   </div>
   <div id="oyun-alani" style="display:none; flex-direction:column; flex:1; justify-content:space-between;">
@@ -139,19 +98,12 @@
     <div class="siklar" id="siklar"></div>
   </div>
   <div class="ekran-kutu" id="sonuc" style="display:none;">
-    <div style="font-size:40px; margin-bottom:4px;">🏁</div>
-    <h2 style="color:#fff; text-shadow: 0 0 14px rgba(0,229,255,0.6); margin:0;">Yarışma Tamamlandı!</h2>
-    <p id="final-puan" style="font-size:34px; font-weight:900; color:#ffd700; text-shadow: 0 0 16px rgba(255,215,0,0.45); margin:10px 0 4px;"></p>
-    <p id="yeni-rekor-etiket" style="color:#4eff9b; font-weight:800; font-size:13px; display:none; margin:4px 0;">🎉 YENİ KİŞİSEL REKOR!</p>
-    <div class="ozet-kutu">
-      <div class="ozet-oge">Doğru Cevap<b id="ozet-dogru">0 / 10</b></div>
-      <div class="ozet-oge">En Yüksek Seri<b id="ozet-seri">0x</b></div>
-    </div>
-    <p id="yorum" style="color:#9bb0d3; font-size:13px; margin-bottom:14px;"></p>
+    <h2 style="color:#00e5ff; margin-top:0;">Yarışma Tamamlandı!</h2>
+    <p id="final-puan" style="font-size:28px; font-weight:bold; color:#ffd700; margin:10px 0;"></p>
+    <p id="yeni-rekor-etiket" style="color:#4eff9b; font-weight:bold; display:none; margin:6px 0;">🎉 YENİ KİŞİSEL REKOR!</p>
+    <p id="yorum" style="color:#9bb0d3; font-size:14px; margin-bottom:18px;"></p>
     <button class="ana-btn" onclick="oyunuBaslat()">🔄 Yeni Sorularla Yarış</button>
-    <button class="ikincil-btn" onclick="liderlikAc()">🏆 Liderlik Tablosu</button>
-    <button class="ucuncul-btn" onclick="anaMenuyeDon()">🏠 Ana Menüye Dön</button>
-  </div>
+    <button class="ikincil-btn" onclick="liderlikAc()">🏆 Liderlik Tablosu</button><button class="ikincil-btn" style="opacity:0.75" onclick="document.getElementById('sonuc').style.display='none';document.getElementById('giris-ekrani').style.display='block';">🏠 Ana Menüye Dön</button></div>
   <div class="ekran-kutu" id="liderlik-ekrani" style="display:none;">
     <h2 style="color:#ffd700; margin-top:0;">🏆 Liderlik Tablosu</h2>
     <div id="liderlik-liste" style="text-align:left; max-height:300px; overflow-y:auto; margin:14px 0; display:flex; flex-direction:column; gap:8px;">Yükleniyor...</div>
@@ -186,10 +138,10 @@ function siklariKaristir(soruObj) {
 }
 
 function havuzDurumuGuncelle() {
-  var cozulen = JSON.parse(localStorage.getItem("jarvis_cozulen_v3") || "[]"); var sonOynanan = JSON.parse(localStorage.getItem("jarvis_son_oynanan") || "[]");
+  var cozulen = JSON.parse(localStorage.getItem("jarvis_cozulen_v3") || "[]");
   var toplam = yedekHavuz.length;
   var el = document.getElementById("havuz-durum");
-  if (el) el.innerText = cozulen.length + " / " + toplam + " Soru";
+  if (el) el.innerText = "📊 Çözülen: " + cozulen.length + " / " + toplam + " Soru";
 }
 setTimeout(havuzDurumuGuncelle, 200);
 
@@ -206,37 +158,46 @@ async function sorulariHazirla() {
   if (havuzFiltreli.length < 10) havuzFiltreli = yedekHavuz.slice();
   var kalan = havuzFiltreli.filter(function(item) { return cozulen.indexOf(item.s) === -1 && sonOynanan.indexOf(item.s) === -1; });
   if (kalan.length < 10) kalan = havuzFiltreli.filter(function(item) { return sonOynanan.indexOf(item.s) === -1; });
-  if (kalan.length < 10) kalan = havuzFiltreli.slice();
-  kalan.sort(function() { return Math.random() - 0.5; });
+
+  if (kalan.length < 10) {
+    cozulen = [];
+    kalan = havuzFiltreli.slice();
+  }
+
+  kalan.sort(function() { return 0.5 - Math.random(); });
   var secilen = kalan.slice(0, 10);
-  secilen.forEach(function(item) {
-    if (cozulen.indexOf(item.s) === -1) cozulen.push(item.s);
-    if (sonOynanan.indexOf(item.s) === -1) sonOynanan.push(item.s);
-  });
-  if (cozulen.length >= yedekHavuz.length) cozulen = [];
-  if (sonOynanan.length > 50) sonOynanan = sonOynanan.slice(-50);
-  localStorage.setItem("jarvis_cozulen_v3", JSON.stringify(cozulen));
-  localStorage.setItem("jarvis_son_oynanan", JSON.stringify(sonOynanan));
+
+  for (var i = 0; i < secilen.length; i++) {
+    cozulen.push(secilen[i].s);
+  }
+  localStorage.setItem("jarvis_cozulen_v3", JSON.stringify(cozulen)); secilenler.forEach(function(x){ if(sonOynanan.indexOf(x.s)===-1) sonOynanan.push(x.s); }); if(sonOynanan.length>50) sonOynanan=sonOynanan.slice(-50); localStorage.setItem("jarvis_son_oynanan", JSON.stringify(sonOynanan));
   havuzDurumuGuncelle();
-  return secilen.map(function(soruObj) {
-    var dogruMetin = soruObj.a[soruObj.d];
-    var karisik = soruObj.a.slice().sort(function() { return Math.random() - 0.5; });
-    return { s: soruObj.s, a: karisik, d: karisik.indexOf(dogruMetin), kat: "📌 " + (soruObj.k || "Genel Kültür") };
-  });
+
+  return secilen.map(siklariKaristir);
 }
 
+var audioCtx = null;
+function sesCal(tip) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    var t = audioCtx.currentTime;
+    if (tip === 'dogru') { osc.type = 'triangle'; osc.frequency.setValueAtTime(523, t); osc.frequency.setValueAtTime(784, t + 0.15); gain.gain.setValueAtTime(0.2, t); gain.gain.exponentialRampToValueAtTime(0.01, t + 0.35); osc.start(t); osc.stop(t + 0.35); }
+    else if (tip === 'yanlis') { osc.type = 'sawtooth'; osc.frequency.setValueAtTime(160, t); gain.gain.setValueAtTime(0.2, t); gain.gain.exponentialRampToValueAtTime(0.01, t + 0.35); osc.start(t); osc.stop(t + 0.35); }
+    else { osc.type = 'sine'; osc.frequency.setValueAtTime(880, t); gain.gain.setValueAtTime(0.12, t); gain.gain.exponentialRampToValueAtTime(0.01, t + 0.15); osc.start(t); osc.stop(t + 0.15); }
+  } catch (e) {}
+}
+var sorular = [], indeks = 0, puan = 0, seri = 0, maxSeri = 0, dogruSayisi = 0, jokerKullanildi = false, seciliKategori = 'Tümü', kilit = false, kalanSure = 15, zamanlayici = null;
 async function oyunuBaslat() {
-  document.getElementById("giris-ekrani").style.display = "none";
-  document.getElementById("sonuc").style.display = "none";
-  document.getElementById("liderlik-ekrani").style.display = "none";
-  document.getElementById("oyun-alani").style.display = "flex";
-  document.getElementById("soru").innerText = "Sorular hazırlanıyor...";
+  document.getElementById("giris-ekrani").style.display = "none"; document.getElementById("sonuc").style.display = "none"; document.getElementById("oyun-alani").style.display = "flex";
+  document.getElementById("soru").innerText = "Yepyeni sorular hazırlanıyor..."; document.getElementById("siklar").innerHTML = "";
   sorular = await sorulariHazirla(); indeks = 0; puan = 0; seri = 0; maxSeri = 0; dogruSayisi = 0; jokerKullanildi = false;
-  document.getElementById("puan").innerText = "0 Puan";
-  ["j-50", "j-sure", "j-pas"].forEach(function(id) { var b = document.getElementById(id); if (b) b.disabled = false; });
-  soruGoster();
+  document.getElementById("joker50").disabled = false; document.getElementById("jokerSure").disabled = false; document.getElementById("jokerPas").disabled = false;
+  komboGuncelle(); soruGoster();
 }
-
+function komboGuncelle() { var kEl = document.getElementById("kombo"); if (seri >= 2) { kEl.style.display = "inline-block"; kEl.innerText = "🔥 " + seri + "x"; } else { kEl.style.display = "none"; } }
 function soruGoster() {
   kilit = false; clearInterval(zamanlayici); kalanSure = 15; sureGuncelle();
   zamanlayici = setInterval(function() { kalanSure--; sureGuncelle(); if (kalanSure <= 0) { clearInterval(zamanlayici); sureBitti(); } }, 1000);
@@ -302,19 +263,8 @@ function rozetleriGuncelle() {
 }
 setTimeout(rozetleriGuncelle, 300);
 
-function anaMenuyeDon() {
-  clearInterval(zamanlayici);
-  document.getElementById("oyun-alani").style.display = "none";
-  document.getElementById("sonuc").style.display = "none";
-  document.getElementById("liderlik-ekrani").style.display = "none";
-  document.getElementById("giris-ekrani").style.display = "block";
-  rozetleriGuncelle();
-}
-
 function bitir() {
   clearInterval(zamanlayici); sesCal('dogru'); document.getElementById("oyun-alani").style.display = "none"; document.getElementById("sonuc").style.display = "block"; document.getElementById("final-puan").innerText = puan + " Puan";
-  var od = document.getElementById("ozet-dogru"); if (od) od.innerText = dogruSayisi + " / 10";
-  var os = document.getElementById("ozet-seri"); if (os) os.innerText = maxSeri + "x";
   var yeniRekor = false; if (puan > enYuksekSkor) { enYuksekSkor = puan; localStorage.setItem("jarvis_rekor", enYuksekSkor); yeniRekor = true; }
   document.getElementById("yeni-rekor-etiket").style.display = yeniRekor ? "block" : "none"; var rozetler = JSON.parse(localStorage.getItem("jarvis_rozetler") || "{}");
   rozetler.ilk = true;
