@@ -225,6 +225,18 @@ async function sorulariHazirla() {
   });
 }
 
+async function oyunuBaslat() {
+  document.getElementById("giris-ekrani").style.display = "none";
+  document.getElementById("sonuc").style.display = "none";
+  document.getElementById("liderlik-ekrani").style.display = "none";
+  document.getElementById("oyun-alani").style.display = "flex";
+  document.getElementById("soru").innerText = "Sorular hazırlanıyor...";
+  sorular = await sorulariHazirla(); indeks = 0; puan = 0; seri = 0; maxSeri = 0; dogruSayisi = 0; jokerKullanildi = false;
+  document.getElementById("puan").innerText = "0 Puan";
+  ["j-50", "j-sure", "j-pas"].forEach(function(id) { var b = document.getElementById(id); if (b) b.disabled = false; });
+  soruGoster();
+}
+
 function soruGoster() {
   kilit = false; clearInterval(zamanlayici); kalanSure = 15; sureGuncelle();
   zamanlayici = setInterval(function() { kalanSure--; sureGuncelle(); if (kalanSure <= 0) { clearInterval(zamanlayici); sureBitti(); } }, 1000);
