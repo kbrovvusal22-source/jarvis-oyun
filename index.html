@@ -201,49 +201,30 @@ function kategoriSec(kat, btn) {
 
 async function sorulariHazirla() {
   var cozulen = JSON.parse(localStorage.getItem("jarvis_cozulen_v3") || "[]");
+  var sonOynanan = JSON.parse(localStorage.getItem("jarvis_son_oynanan") || "[]");
   var havuzFiltreli = (seciliKategori === "Tümü") ? yedekHavuz : yedekHavuz.filter(function(item) { return (item.k || "Genel Kültür") === seciliKategori; });
   if (havuzFiltreli.length < 10) havuzFiltreli = yedekHavuz.slice();
   var kalan = havuzFiltreli.filter(function(item) { return cozulen.indexOf(item.s) === -1 && sonOynanan.indexOf(item.s) === -1; });
-
-  if (kalan.length < 10) {
-    cozulen = [];
-    kalan = havuzFiltreli.slice();
-  }
-
-  kalan.sort(function() { return 0.5 - Math.random(); });
+  if (kalan.length < 10) kalan = havuzFiltreli.filter(function(item) { return sonOynanan.indexOf(item.s) === -1; });
+  if (kalan.length < 10) kalan = havuzFiltreli.slice();
+  kalan.sort(function() { return Math.random() - 0.5; });
   var secilen = kalan.slice(0, 10);
-
-  for (var i = 0; i < secilen.length; i++) {
-    cozulen.push(secilen[i].s);
-  }
-  localStorage.setItem("jarvis_cozulen_v3", JSON.stringify(cozulen)); secilenler.forEach(function(i){ if(sonOynanan.indexOf(i.s)===-1) sonOynanan.push(i.s); }); if(sonOynanan.length>50) sonOynanan=sonOynanan.slice(-50); localStorage.setItem("jarvis_son_oynanan", JSON.stringify(sonOynanan));
+  secilen.forEach(function(item) {
+    if (cozulen.indexOf(item.s) === -1) cozulen.push(item.s);
+    if (sonOynanan.indexOf(item.s) === -1) sonOynanan.push(item.s);
+  });
+  if (cozulen.length >= yedekHavuz.length) cozulen = [];
+  if (sonOynanan.length > 50) sonOynanan = sonOynanan.slice(-50);
+  localStorage.setItem("jarvis_cozulen_v3", JSON.stringify(cozulen));
+  localStorage.setItem("jarvis_son_oynanan", JSON.stringify(sonOynanan));
   havuzDurumuGuncelle();
-
-  return secilen.map(siklariKaristir);
+  return secilen.map(function(soruObj) {
+    var dogruMetin = soruObj.a[soruObj.d];
+    var karisik = soruObj.a.slice().sort(function() { return Math.random() - 0.5; });
+    return { s: soruObj.s, a: karisik, d: karisik.indexOf(dogruMetin), kat: "📌 " + (soruObj.k || "Genel Kültür") };
+  });
 }
 
-var audioCtx = null;
-function sesCal(tip) {
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-    osc.connect(gain); gain.connect(audioCtx.destination);
-    var t = audioCtx.currentTime;
-    if (tip === 'dogru') { osc.type = 'triangle'; osc.frequency.setValueAtTime(523, t); osc.frequency.setValueAtTime(784, t + 0.15); gain.gain.setValueAtTime(0.2, t); gain.gain.exponentialRampToValueAtTime(0.01, t + 0.35); osc.start(t); osc.stop(t + 0.35); }
-    else if (tip === 'yanlis') { osc.type = 'sawtooth'; osc.frequency.setValueAtTime(160, t); gain.gain.setValueAtTime(0.2, t); gain.gain.exponentialRampToValueAtTime(0.01, t + 0.35); osc.start(t); osc.stop(t + 0.35); }
-    else { osc.type = 'sine'; osc.frequency.setValueAtTime(880, t); gain.gain.setValueAtTime(0.12, t); gain.gain.exponentialRampToValueAtTime(0.01, t + 0.15); osc.start(t); osc.stop(t + 0.15); }
-  } catch (e) {}
-}
-var sorular = [], indeks = 0, puan = 0, seri = 0, maxSeri = 0, dogruSayisi = 0, jokerKullanildi = false, seciliKategori = 'Tümü', kilit = false, kalanSure = 15, zamanlayici = null;
-async function oyunuBaslat() {
-  document.getElementById("giris-ekrani").style.display = "none"; document.getElementById("sonuc").style.display = "none"; document.getElementById("oyun-alani").style.display = "flex";
-  document.getElementById("soru").innerText = "Yepyeni sorular hazırlanıyor..."; document.getElementById("siklar").innerHTML = "";
-  sorular = await sorulariHazirla(); indeks = 0; puan = 0; seri = 0; maxSeri = 0; dogruSayisi = 0; jokerKullanildi = false;
-  document.getElementById("joker50").disabled = false; document.getElementById("jokerSure").disabled = false; document.getElementById("jokerPas").disabled = false;
-  komboGuncelle(); soruGoster();
-}
-function komboGuncelle() { var kEl = document.getElementById("kombo"); if (seri >= 2) { kEl.style.display = "inline-block"; kEl.innerText = "🔥 " + seri + "x"; } else { kEl.style.display = "none"; } }
 function soruGoster() {
   kilit = false; clearInterval(zamanlayici); kalanSure = 15; sureGuncelle();
   zamanlayici = setInterval(function() { kalanSure--; sureGuncelle(); if (kalanSure <= 0) { clearInterval(zamanlayici); sureBitti(); } }, 1000);
