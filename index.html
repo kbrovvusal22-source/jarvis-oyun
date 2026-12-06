@@ -170,7 +170,7 @@ async function sorulariHazirla() {
   for (var i = 0; i < secilen.length; i++) {
     cozulen.push(secilen[i].s);
   }
-  localStorage.setItem("jarvis_cozulen_v3", JSON.stringify(cozulen)); secilenler.forEach(function(x){ if(sonOynanan.indexOf(x.s)===-1) sonOynanan.push(x.s); }); if(sonOynanan.length>50) sonOynanan=sonOynanan.slice(-50); localStorage.setItem("jarvis_son_oynanan", JSON.stringify(sonOynanan));
+  localStorage.setItem("jarvis_cozulen_v3", JSON.stringify(cozulen)); secilen.forEach(function(x){ if(sonOynanan.indexOf(x.s)===-1) sonOynanan.push(x.s); }); if(sonOynanan.length>50) sonOynanan=sonOynanan.slice(-50); localStorage.setItem("jarvis_son_oynanan", JSON.stringify(sonOynanan));
   havuzDurumuGuncelle();
 
   return secilen.map(siklariKaristir);
