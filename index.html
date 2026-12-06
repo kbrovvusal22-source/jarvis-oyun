@@ -76,10 +76,17 @@ body { background: radial-gradient(circle at 50% 0%, #152b52 0%, #070b14 70%) !i
 <body>
 <div class="kapsayici">
   <div class="ekran-kutu" id="giris-ekrani">
-    <div style="font-size:42px; margin-bottom:8px;">🧠</div>
-    <h2 style="color:#00e5ff; margin:0 0 6px 0;">J.A.R.V.I.S Arena</h2>
-    <p id="hosgeldin-mesaj" style="color:#9bb0d3; font-size:14px; margin:0 0 16px 0;">Hoş geldin yarışmacı!</p>
-    <div class="rozet" style="display:inline-block; margin-bottom:18px;">🏆 Rekorun: <span id="rekor-goster">0</span> Puan</div><div class="rozet" id="havuz-durum" style="display:inline-block; margin-bottom:18px; margin-left:6px;">📊 Yükleniyor...</div>
+    <div style="position:relative;width:62px;height:62px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;">
+      <svg style="position:absolute;width:62px;height:62px;animation:donR 10s linear infinite" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#00e5ff" stroke-width="2" stroke-dasharray="14 8"/></svg>
+      <svg style="position:absolute;width:42px;height:42px;animation:donL 6s linear infinite" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="rgba(0,229,255,0.12)" stroke="#00ff88" stroke-width="1.8" stroke-dasharray="9 5"/><polygon points="22,10 31,22 22,34 13,22" fill="#00e5ff"/></svg>
+    </div>
+    <div style="font-size:10px;color:#00ff88;font-weight:800;letter-spacing:1.2px;margin-bottom:3px;">● SİBER BİLGİ ARENASI</div>
+    <h2 style="color:#fff;text-shadow:0 0 14px rgba(0,229,255,0.6);margin:0 0 4px 0;font-size:22px;">J.A.R.V.İ.S ARENA</h2>
+    <p id="hosgeldin-mesaj" style="color:#8da4cc;font-size:13px;margin:0;">Hoş geldin yarışmacı!</p>
+    <div class="stat-grid">
+      <div class="stat-box">🏆 Rekor<br><span style="color:#ffd700;font-size:15px;"><span id="rekor-goster">0</span> P</span></div>
+      <div class="stat-box">📊 Havuz<br><span id="havuz-durum" style="color:#00e5ff;font-size:13px;">Yükleniyor...</span></div>
+    </div>
     <div class="kat-secici" id="kat-secici">
       <button class="kat-btn aktif" onclick="kategoriSec('Tümü', this)">🌐 Tümü</button>
       <button class="kat-btn" onclick="kategoriSec('Bilim', this)">🔬 Bilim</button>
