@@ -1758,5 +1758,665 @@ var havuz = [
     ],
     "d": 1,
     "k": "Kültür & Sanat"
+  },
+  {
+    "s": "İnsan vücudunda kan damarı bulunmayan tek doku hangisidir?",
+    "a": [
+      "Göz korneası",
+      "Kulak memesi",
+      "Tırnak yatağı",
+      "Burun kıkırdağı"
+    ],
+    "d": 0,
+    "k": "Bilim"
+  },
+  {
+    "s": "Güneş sisteminde kendi ekseni etrafında diğer gezegenlerin tersi yönünde dönen gezegen hangisidir?",
+    "a": [
+      "Venüs",
+      "Mars",
+      "Jüpiter",
+      "Satürn"
+    ],
+    "d": 0,
+    "k": "Bilim"
+  },
+  {
+    "s": "Bir çay kaşığı dolusu nötron yıldızı maddesinin Dünya üzerindeki ağırlığı yaklaşık ne kadardır?",
+    "a": [
+      "6 milyar ton",
+      "100 bin ton",
+      "500 kilogram",
+      "10 milyon ton"
+    ],
+    "d": 0,
+    "k": "Bilim"
+  },
+  {
+    "s": "Ahtapotların vücudunda toplam kaç adet kalp bulunur?",
+    "a": [
+      "3",
+      "1",
+      "2",
+      "4"
+    ],
+    "d": 0,
+    "k": "Bilim"
+  },
+  {
+    "s": "Periyodik tabloda oda sıcaklığında sıvı halde bulunan tek metal hangisidir?",
+    "a": [
+      "Cıva",
+      "Galyum",
+      "Brom",
+      "Sezyum"
+    ],
+    "d": 0,
+    "k": "Bilim"
+  },
+  {
+    "s": "Uzayda astronotların boyu yerçekimsiz ortam nedeniyle ortalama ne kadar uzar?",
+    "a": [
+      "3-5 cm",
+      "15-20 cm",
+      "Uzamaz",
+      "1 mm"
+    ],
+    "d": 0,
+    "k": "Bilim"
+  },
+  {
+    "s": "Güneş ışığının Güneşten çıkıp Dünyaya ulaşması ortalama ne kadar sürer?",
+    "a": [
+      "8 dakika 20 saniye",
+      "1 saniye",
+      "1 saat 15 dakika",
+      "24 dakika"
+    ],
+    "d": 0,
+    "k": "Bilim"
+  },
+  {
+    "s": "İnsan beyninin yaklaşık yüzde kaçı sudan oluşur?",
+    "a": [
+      "%75",
+      "%30",
+      "%95",
+      "%50"
+    ],
+    "d": 0,
+    "k": "Bilim"
+  },
+  {
+    "s": "Elmas ile kurşun kalem ucundaki grafit hangi tek elementten oluşur?",
+    "a": [
+      "Karbon",
+      "Silisyum",
+      "Bor",
+      "Kükürt"
+    ],
+    "d": 0,
+    "k": "Bilim"
+  },
+  {
+    "s": "Satürn gezegeni yeterince büyük bir okyanusa bırakılsaydı ne olurdu?",
+    "a": [
+      "Suyun üzerinde yüzerdi",
+      "Anında dibe batardı",
+      "Suyu dondururdu",
+      "Patlardı"
+    ],
+    "d": 0,
+    "k": "Bilim"
+  },
+  {
+    "s": "Arıların bir kilogram bal üretebilmesi için yaklaşık kaç milyon çiçeğe konması gerekir?",
+    "a": [
+      "4 milyon",
+      "10 bin",
+      "100 bin",
+      "50 milyon"
+    ],
+    "d": 0,
+    "k": "Bilim"
+  },
+  {
+    "s": "Ses dalgaları aşağıdaki ortamlardan hangisinde kesinlikle yayılmaz?",
+    "a": [
+      "Uzay boşluğu",
+      "Su altı",
+      "Çelik ray",
+      "Yoğun sis"
+    ],
+    "d": 0,
+    "k": "Bilim"
+  },
+  {
+    "s": "Kutup ayılarının derisi kalın beyaz kürklerinin altında aslında hangi renktedir?",
+    "a": [
+      "Siyah",
+      "Pembe",
+      "Beyaz",
+      "Gri"
+    ],
+    "d": 0,
+    "k": "Bilim"
+  },
+  {
+    "s": "Mavi balinaların kalbi yaklaşık hangi büyüklüktedir?",
+    "a": [
+      "Küçük bir otomobil",
+      "Basketbol topu",
+      "İnsan yumruğu",
+      "Karpuz"
+    ],
+    "d": 0,
+    "k": "Bilim"
+  },
+  {
+    "s": "Evrende gözlemlenebilen en yaygın element hangisidir?",
+    "a": [
+      "Hidrojen",
+      "Oksijen",
+      "Karbon",
+      "Helyum"
+    ],
+    "d": 0,
+    "k": "Bilim"
+  },
+  {
+    "s": "Tarihte bilinen ilk yazılı barış antlaşması olan Kadeş Antlaşması hangi iki devlet arasında imzalanmıştır?",
+    "a": [
+      "Hititler ve Mısırlılar",
+      "Sümerler ve Babiller",
+      "Romalılar ve Kartacalılar",
+      "Persler ve Yunanlılar"
+    ],
+    "d": 0,
+    "k": "Tarih"
+  },
+  {
+    "s": "Fatih Sultan Mehmet İstanbul u fethettiğinde kaç yaşındaydı?",
+    "a": [
+      "21",
+      "18",
+      "25",
+      "29"
+    ],
+    "d": 0,
+    "k": "Tarih"
+  },
+  {
+    "s": "Tarihte bilinen en kısa savaş olan İngiltere - Zanzibar Savaşı ne kadar sürmüştür?",
+    "a": [
+      "38 dakika",
+      "6 saat",
+      "2 gün",
+      "1 hafta"
+    ],
+    "d": 0,
+    "k": "Tarih"
+  },
+  {
+    "s": "Antik Mısır da firavunlar sinekleri kendilerinden uzak tutmak için hizmetkarlarının vücuduna ne sürdürürdü?",
+    "a": [
+      "Bal",
+      "Zeytinyağı",
+      "Süt",
+      "Kül"
+    ],
+    "d": 0,
+    "k": "Tarih"
+  },
+  {
+    "s": "İnsanlık tarihinde uzaya çıkan ilk insan kimdir?",
+    "a": [
+      "Yuri Gagarin",
+      "Neil Armstrong",
+      "Buzz Aldrin",
+      "Valentina Tereşkova"
+    ],
+    "d": 0,
+    "k": "Tarih"
+  },
+  {
+    "s": "Mimar Sinan ın ustalık eserim dediği Edirne deki ünlü cami hangisidir?",
+    "a": [
+      "Selimiye Camii",
+      "Süleymaniye Camii",
+      "Şehzade Camii",
+      "Mihrimah Sultan Camii"
+    ],
+    "d": 0,
+    "k": "Tarih"
+  },
+  {
+    "s": "Tarihte kağıt parayı ilk kez icat edip kullanan uygarlık hangisidir?",
+    "a": [
+      "Çinliler",
+      "Lidyalılar",
+      "Mısırlılar",
+      "Fenikeliler"
+    ],
+    "d": 0,
+    "k": "Tarih"
+  },
+  {
+    "s": "Dünyanın en eski tapınak kompleksi olarak kabul edilen Göbeklitepe hangi ilimizdedir?",
+    "a": [
+      "Şanlıurfa",
+      "Mardin",
+      "Gaziantep",
+      "Adıyaman"
+    ],
+    "d": 0,
+    "k": "Tarih"
+  },
+  {
+    "s": "Vikinglerin Amerika kıtasına Kristof Kolomb dan yaklaşık kaç yıl önce ulaştığı bilinmektedir?",
+    "a": [
+      "500 yıl",
+      "50 yıl",
+      "1000 yıl",
+      "100 yıl"
+    ],
+    "d": 0,
+    "k": "Tarih"
+  },
+  {
+    "s": "Titanik gemisi 1912 yılında ilk seferinde hangi şehirden New York a doğru yola çıkmıştı?",
+    "a": [
+      "Southampton",
+      "Liverpool",
+      "Londra",
+      "Belfast"
+    ],
+    "d": 0,
+    "k": "Tarih"
+  },
+  {
+    "s": "Tarihte sıfır rakamını bir sayı olarak ilk tanımlayan ve kullanan uygarlık hangisidir?",
+    "a": [
+      "Hintliler",
+      "Romalılar",
+      "Yunanlılar",
+      "Babiller"
+    ],
+    "d": 0,
+    "k": "Tarih"
+  },
+  {
+    "s": "Dünyanın ilk üniversitesi kabul edilen Karaviyyin Üniversitesi hangi ülkede kurulmuştur?",
+    "a": [
+      "Fas",
+      "Mısır",
+      "İtalya",
+      "Irak"
+    ],
+    "d": 0,
+    "k": "Tarih"
+  },
+  {
+    "s": "İkinci Dünya Savaşı nda şifreli mesajları kırmak için Enigma makinesini çözen İngiliz matematikçi kimdir?",
+    "a": [
+      "Alan Turing",
+      "Isaac Newton",
+      "Stephen Hawking",
+      "Charles Babbage"
+    ],
+    "d": 0,
+    "k": "Tarih"
+  },
+  {
+    "s": "Kleopatra zaman olarak hangisine daha yakın bir dönemde yaşamıştır?",
+    "a": [
+      "Aya ilk ayak basılmasına",
+      "Büyük Piramitlerin inşasına",
+      "İkisine de eşit uzaklıkta",
+      "Bilinmiyor"
+    ],
+    "d": 0,
+    "k": "Tarih"
+  },
+  {
+    "s": "Hem Asya hem de Avrupa kıtasında toprağı bulunan İstanbul dışında dünyadaki tek şehir hangisidir?",
+    "a": [
+      "Atırau (Kazakistan)",
+      "Kahire",
+      "Moskova",
+      "Bakü"
+    ],
+    "d": 0,
+    "k": "Coğrafya"
+  },
+  {
+    "s": "Dünyada hiçbir ülkeye ait olmayan ve yalnızca bilimsel araştırmalar için kullanılan kıta hangisidir?",
+    "a": [
+      "Antarktika",
+      "Grönland",
+      "Okyanusya",
+      "Arktika"
+    ],
+    "d": 0,
+    "k": "Coğrafya"
+  },
+  {
+    "s": "Dünyanın en derin noktası olan Mariana Çukuru hangi okyanusta yer alır?",
+    "a": [
+      "Büyük Okyanus (Pasifik)",
+      "Atlas Okyanusu",
+      "Hint Okyanusu",
+      "Arktik Okyanusu"
+    ],
+    "d": 0,
+    "k": "Coğrafya"
+  },
+  {
+    "s": "Yüzölçümü bakımından dünyanın en küçük ülkesi hangisidir?",
+    "a": [
+      "Vatikan",
+      "Monako",
+      "San Marino",
+      "Lihtenştayn"
+    ],
+    "d": 0,
+    "k": "Coğrafya"
+  },
+  {
+    "s": "Dünyada en fazla komşu ülkeye sahip olan iki ülke hangileridir?",
+    "a": [
+      "Çin ve Rusya",
+      "Brezilya ve Almanya",
+      "Türkiye ve İran",
+      "Hindistan ve ABD"
+    ],
+    "d": 0,
+    "k": "Coğrafya"
+  },
+  {
+    "s": "Dünyanın en kurak yeri olan ve bazı bölgelerine 400 yıl boyunca hiç yağmur yağmayan Atacama Çölü nerededir?",
+    "a": [
+      "Şili",
+      "Mısır",
+      "Avustralya",
+      "Moğolistan"
+    ],
+    "d": 0,
+    "k": "Coğrafya"
+  },
+  {
+    "s": "Dünyadaki tüm tatlı suların yaklaşık yüzde 20 sini barındıran en derin göl hangisidir?",
+    "a": [
+      "Baykal Gölü",
+      "Hazar Denizi",
+      "Victoria Gölü",
+      "Van Gölü"
+    ],
+    "d": 0,
+    "k": "Coğrafya"
+  },
+  {
+    "s": "Üzerinde hiç nehir bulunmayan dünyanın en büyük ülkesi hangisidir?",
+    "a": [
+      "Suudi Arabistan",
+      "Katar",
+      "Libya",
+      "Kuveyt"
+    ],
+    "d": 0,
+    "k": "Coğrafya"
+  },
+  {
+    "s": "Avustralya nın başkenti hangi şehirdir?",
+    "a": [
+      "Canberra",
+      "Sidney",
+      "Melbourne",
+      "Perth"
+    ],
+    "d": 0,
+    "k": "Coğrafya"
+  },
+  {
+    "s": "Sivrisineklerin doğal ortamda hiç yaşamadığı tek ülke hangisidir?",
+    "a": [
+      "İzlanda",
+      "Norveç",
+      "Yeni Zelanda",
+      "İsviçre"
+    ],
+    "d": 0,
+    "k": "Coğrafya"
+  },
+  {
+    "s": "Türkiye de 4 farklı coğrafi bölgede toprağı bulunan tek ilimiz hangisidir?",
+    "a": [
+      "Bilecik",
+      "Konya",
+      "Afyonkarahisar",
+      "Eskişehir"
+    ],
+    "d": 0,
+    "k": "Coğrafya"
+  },
+  {
+    "s": "Leonardo da Vinci nin ünlü Mona Lisa tablosunda resmedilen kadının hangi yüz detayı bulunmaz?",
+    "a": [
+      "Kaşları",
+      "Kulakları",
+      "Dudakları",
+      "Burnu"
+    ],
+    "d": 0,
+    "k": "Kültür & Sanat"
+  },
+  {
+    "s": "Ünlü besteci Ludwig van Beethoven en ünlü eseri 9. Senfoni yi bestelediğinde nasıl bir durumdaydı?",
+    "a": [
+      "Tamamen sağır",
+      "Tamamen kör",
+      "12 yaşındaydı",
+      "Hapishanedeydi"
+    ],
+    "d": 0,
+    "k": "Kültür & Sanat"
+  },
+  {
+    "s": "Küçük Prens kitabının dünyaca ünlü Fransız yazarı kimdir?",
+    "a": [
+      "Antoine de Saint-Exupery",
+      "Victor Hugo",
+      "Jules Verne",
+      "Albert Camus"
+    ],
+    "d": 0,
+    "k": "Kültür & Sanat"
+  },
+  {
+    "s": "İstiklal Marşı mızın bestecisi kimdir?",
+    "a": [
+      "Osman Zeki Üngör",
+      "Mehmet Akif Ersoy",
+      "Cemal Reşit Rey",
+      "Adnan Saygun"
+    ],
+    "d": 0,
+    "k": "Kültür & Sanat"
+  },
+  {
+    "s": "Yıldızlı Gece tablosunu akıl hastanesindeki odasının penceresinden bakarak çizen ressam kimdir?",
+    "a": [
+      "Vincent van Gogh",
+      "Pablo Picasso",
+      "Salvador Dali",
+      "Claude Monet"
+    ],
+    "d": 0,
+    "k": "Kültür & Sanat"
+  },
+  {
+    "s": "Sherlock Holmes karakterinin yaratıcısı olan İskoç yazar kimdir?",
+    "a": [
+      "Arthur Conan Doyle",
+      "Agatha Christie",
+      "Charles Dickens",
+      "Oscar Wilde"
+    ],
+    "d": 0,
+    "k": "Kültür & Sanat"
+  },
+  {
+    "s": "1984 ve Hayvan Çiftliği romanlarının ünlü yazarı kimdir?",
+    "a": [
+      "George Orwell",
+      "Aldous Huxley",
+      "Ray Bradbury",
+      "Ernest Hemingway"
+    ],
+    "d": 0,
+    "k": "Kültür & Sanat"
+  },
+  {
+    "s": "Eriyen saatlerin resmedildiği Belleğin Azmi tablosu hangi ressama aittir?",
+    "a": [
+      "Salvador Dali",
+      "Frida Kahlo",
+      "Rembrandt",
+      "Michelangelo"
+    ],
+    "d": 0,
+    "k": "Kültür & Sanat"
+  },
+  {
+    "s": "Standart bir piyanoda siyah ve beyaz toplam kaç adet tuş vardır?",
+    "a": [
+      "88",
+      "64",
+      "76",
+      "102"
+    ],
+    "d": 0,
+    "k": "Kültür & Sanat"
+  },
+  {
+    "s": "Matrix filminde Neo ya sunulan iki haptan gerçekleri görmesini sağlayan hangisidir?",
+    "a": [
+      "Kırmızı hap",
+      "Mavi hap",
+      "Yeşil hap",
+      "Sarı hap"
+    ],
+    "d": 0,
+    "k": "Kültür & Sanat"
+  },
+  {
+    "s": "Satranç oyununda tahtada yer alan toplam kare sayısı kaçtır?",
+    "a": [
+      "64",
+      "32",
+      "81",
+      "100"
+    ],
+    "d": 0,
+    "k": "Genel Kültür"
+  },
+  {
+    "s": "Bir gün aslında tam olarak 24 saat değil yaklaşık ne kadardır?",
+    "a": [
+      "23 saat 56 dakika",
+      "24 saat 4 dakika",
+      "23 saat 30 dakika",
+      "24 saat 15 dakika"
+    ],
+    "d": 0,
+    "k": "Genel Kültür"
+  },
+  {
+    "s": "Japonya da hızlı trenlerin dakikliği o kadar yüksektir ki ortalama gecikme süresi ne kadardır?",
+    "a": [
+      "1 dakikadan az",
+      "10 dakika",
+      "5 dakika",
+      "15 dakika"
+    ],
+    "d": 0,
+    "k": "Genel Kültür"
+  },
+  {
+    "s": "Klasik bir tavla oyununda her oyuncunun kaç adet pulu vardır?",
+    "a": [
+      "15",
+      "12",
+      "16",
+      "10"
+    ],
+    "d": 0,
+    "k": "Genel Kültür"
+  },
+  {
+    "s": "Bir futbol maçında kaleci dahil bir takım sahada en az kaç oyuncuyla maça devam edebilir?",
+    "a": [
+      "7",
+      "8",
+      "9",
+      "6"
+    ],
+    "d": 0,
+    "k": "Genel Kültür"
+  },
+  {
+    "s": "Kahve çekirdeği aslında bir tohumdur; peki kahve bitkisinin meyvesi hangi renkte olur?",
+    "a": [
+      "Kırmızı",
+      "Siyah",
+      "Kahverengi",
+      "Yeşil"
+    ],
+    "d": 0,
+    "k": "Genel Kültür"
+  },
+  {
+    "s": "Dünyanın en pahalı baharatı olarak bilinen safran hangi çiçekten elde edilir?",
+    "a": [
+      "Çiğdem çiçeği",
+      "Orkide",
+      "Lavanta",
+      "Yasemin"
+    ],
+    "d": 0,
+    "k": "Genel Kültür"
+  },
+  {
+    "s": "Trafik lambalarında dur işaretinin kırmızı renkte seçilmesinin fiziksel nedeni nedir?",
+    "a": [
+      "Dalga boyu en uzun olduğu için en uzaktan görülmesi",
+      "En ucuz boya olması",
+      "Gözü en az yorması",
+      "Güneş ışığını yansıtması"
+    ],
+    "d": 0,
+    "k": "Genel Kültür"
+  },
+  {
+    "s": "Bir karat elmas tam olarak kaç grama eşittir?",
+    "a": [
+      "0.2 gram",
+      "1 gram",
+      "0.5 gram",
+      "2 gram"
+    ],
+    "d": 0,
+    "k": "Genel Kültür"
+  },
+  {
+    "s": "İsviçre çakısının renginin kırmızı olmasının temel amacı nedir?",
+    "a": [
+      "Karda düşürülünce kolay bulunması",
+      "İsviçre bayrağına benzemesi",
+      "Paslanmayı önlemesi",
+      "Dikkat çekmesi"
+    ],
+    "d": 0,
+    "k": "Genel Kültür"
   }
 ];

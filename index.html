@@ -186,7 +186,7 @@ function siklariKaristir(soruObj) {
 }
 
 function havuzDurumuGuncelle() {
-  var cozulen = JSON.parse(localStorage.getItem("jarvis_cozulen_v3") || "[]");
+  var cozulen = JSON.parse(localStorage.getItem("jarvis_cozulen_v3") || "[]"); var sonOynanan = JSON.parse(localStorage.getItem("jarvis_son_oynanan") || "[]");
   var toplam = yedekHavuz.length;
   var el = document.getElementById("havuz-durum");
   if (el) el.innerText = cozulen.length + " / " + toplam + " Soru";
@@ -203,7 +203,7 @@ async function sorulariHazirla() {
   var cozulen = JSON.parse(localStorage.getItem("jarvis_cozulen_v3") || "[]");
   var havuzFiltreli = (seciliKategori === "Tümü") ? yedekHavuz : yedekHavuz.filter(function(item) { return (item.k || "Genel Kültür") === seciliKategori; });
   if (havuzFiltreli.length < 10) havuzFiltreli = yedekHavuz.slice();
-  var kalan = havuzFiltreli.filter(function(item) { return cozulen.indexOf(item.s) === -1; });
+  var kalan = havuzFiltreli.filter(function(item) { return cozulen.indexOf(item.s) === -1 && sonOynanan.indexOf(item.s) === -1; });
 
   if (kalan.length < 10) {
     cozulen = [];
@@ -216,7 +216,7 @@ async function sorulariHazirla() {
   for (var i = 0; i < secilen.length; i++) {
     cozulen.push(secilen[i].s);
   }
-  localStorage.setItem("jarvis_cozulen_v3", JSON.stringify(cozulen));
+  localStorage.setItem("jarvis_cozulen_v3", JSON.stringify(cozulen)); secilenler.forEach(function(i){ if(sonOynanan.indexOf(i.s)===-1) sonOynanan.push(i.s); }); if(sonOynanan.length>50) sonOynanan=sonOynanan.slice(-50); localStorage.setItem("jarvis_son_oynanan", JSON.stringify(sonOynanan));
   havuzDurumuGuncelle();
 
   return secilen.map(siklariKaristir);
