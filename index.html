@@ -36,9 +36,18 @@
   .gizli { opacity: 0.15 !important; pointer-events: none; transform: scale(0.97); }
   @keyframes ucusPuan { 0% { opacity: 1; transform: translateY(0) scale(0.9); } 100% { opacity: 0; transform: translateY(-38px) scale(1.15); } }
   .puan-ucus { position: absolute; right: 16px; top: -10px; background: linear-gradient(90deg, #ffd700, #ff9800); color: #070b14; font-weight: 900; font-size: 13px; padding: 3px 10px; border-radius: 12px; pointer-events: none; animation: ucusPuan 1s forwards ease-out; box-shadow: 0 4px 12px rgba(255, 215, 0, 0.5); z-index: 10; }
-  .ekran-kutu { text-align: center; width: 100%; background: #121c33; border: 2px solid #00e5ff; border-radius: 20px; padding: 28px 18px; margin: auto; }
-  .ana-btn { background: linear-gradient(90deg, #00e5ff, #0088ff); color: #000; font-weight: bold; font-size: 17px; border: none; border-radius: 14px; padding: 16px; margin-top: 14px; width: 100%; }
-  .ikincil-btn { background: rgba(0, 229, 255, 0.12); color: #00e5ff; border: 1px solid #00e5ff; font-weight: bold; font-size: 15px; border-radius: 14px; padding: 14px; margin-top: 10px; width: 100%; }
+  .ekran-kutu { text-align: center; width: 100%; background: linear-gradient(165deg, rgba(20, 36, 68, 0.88), rgba(9, 17, 34, 0.95)); backdrop-filter: blur(16px); border: 1.5px solid rgba(0, 229, 255, 0.45); border-radius: 24px; padding: 24px 16px; margin: auto; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.15); animation: soruGelis 0.4s ease; }
+  .ana-btn { background: linear-gradient(135deg, #00e5ff 0%, #0077ff 100%); color: #040914; font-weight: 900; font-size: 16px; letter-spacing: 0.4px; border: none; border-radius: 16px; padding: 15px; margin-top: 12px; width: 100%; box-shadow: 0 6px 20px rgba(0, 180, 255, 0.4), inset 0 1px 1px rgba(255,255,255,0.5); cursor: pointer; transition: transform 0.15s, box-shadow 0.2s; }
+  .ana-btn:active { transform: scale(0.97); }
+  .ikincil-btn { background: rgba(0, 229, 255, 0.08); color: #00e5ff; border: 1px solid rgba(0, 229, 255, 0.4); font-weight: 700; font-size: 14px; border-radius: 16px; padding: 13px; margin-top: 9px; width: 100%; cursor: pointer; transition: transform 0.15s, background 0.2s; }
+  .ikincil-btn:active { transform: scale(0.97); background: rgba(0, 229, 255, 0.16); }
+  .ucuncul-btn { background: rgba(255, 255, 255, 0.05); color: #9bb0d3; border: 1px solid rgba(155, 176, 211, 0.25); font-weight: 700; font-size: 14px; border-radius: 16px; padding: 12px; margin-top: 9px; width: 100%; cursor: pointer; transition: transform 0.15s; }
+  .ucuncul-btn:active { transform: scale(0.97); }
+  .istatistik-grup { display: flex; justify-content: center; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .stat-hap { background: rgba(11, 22, 44, 0.85); border: 1px solid rgba(0, 229, 255, 0.3); padding: 7px 12px; border-radius: 14px; font-size: 12px; font-weight: 800; color: #e2f1ff; box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }
+  .ozet-kutu { display: flex; justify-content: space-around; background: rgba(10, 20, 40, 0.75); border: 1px solid rgba(0, 229, 255, 0.25); border-radius: 16px; padding: 10px; margin: 12px 0 16px; }
+  .ozet-oge { font-size: 11px; color: #8da4cc; }
+  .ozet-oge b { display: block; font-size: 16px; color: #00e5ff; margin-top: 2px; }
   .kat-secici { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 14px; }
   .kat-btn { background: rgba(0, 229, 255, 0.08); border: 1px solid rgba(0, 229, 255, 0.35); color: #9bb0d3; padding: 6px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; cursor: pointer; }
   .kat-btn.aktif { background: #00e5ff; color: #070b14; border-color: #00e5ff; }
@@ -98,12 +107,18 @@
     <div class="siklar" id="siklar"></div>
   </div>
   <div class="ekran-kutu" id="sonuc" style="display:none;">
-    <h2 style="color:#00e5ff; margin-top:0;">Yarışma Tamamlandı!</h2>
-    <p id="final-puan" style="font-size:28px; font-weight:bold; color:#ffd700; margin:10px 0;"></p>
-    <p id="yeni-rekor-etiket" style="color:#4eff9b; font-weight:bold; display:none; margin:6px 0;">🎉 YENİ KİŞİSEL REKOR!</p>
-    <p id="yorum" style="color:#9bb0d3; font-size:14px; margin-bottom:18px;"></p>
+    <div style="font-size:38px; margin-bottom:4px;">🏁</div>
+    <h2 style="color:#fff; text-shadow: 0 0 12px rgba(0,229,255,0.5); margin:0;">Yarışma Tamamlandı!</h2>
+    <p id="final-puan" style="font-size:34px; font-weight:900; color:#ffd700; text-shadow: 0 0 16px rgba(255,215,0,0.45); margin:10px 0 4px;"></p>
+    <p id="yeni-rekor-etiket" style="color:#4eff9b; font-weight:800; font-size:13px; display:none; margin:4px 0;">🎉 YENİ KİŞİSEL REKOR!</p>
+    <div class="ozet-kutu">
+      <div class="ozet-oge">Doğru Cevap<b id="ozet-dogru">0 / 10</b></div>
+      <div class="ozet-oge">En Yüksek Seri<b id="ozet-seri">0x</b></div>
+    </div>
+    <p id="yorum" style="color:#9bb0d3; font-size:13px; margin-bottom:14px;"></p>
     <button class="ana-btn" onclick="oyunuBaslat()">🔄 Yeni Sorularla Yarış</button>
     <button class="ikincil-btn" onclick="liderlikAc()">🏆 Liderlik Tablosu</button>
+    <button class="ucuncul-btn" onclick="anaMenuyeDon()">🏠 Ana Menüye Dön</button>
   </div>
   <div class="ekran-kutu" id="liderlik-ekrani" style="display:none;">
     <h2 style="color:#ffd700; margin-top:0;">🏆 Liderlik Tablosu</h2>
@@ -262,8 +277,19 @@ function rozetleriGuncelle() {
 }
 setTimeout(rozetleriGuncelle, 300);
 
+function anaMenuyeDon() {
+  clearInterval(zamanlayici);
+  document.getElementById("oyun-alani").style.display = "none";
+  document.getElementById("sonuc").style.display = "none";
+  document.getElementById("liderlik-ekrani").style.display = "none";
+  document.getElementById("giris-ekrani").style.display = "block";
+  rozetleriGuncelle();
+}
+
 function bitir() {
   clearInterval(zamanlayici); sesCal('dogru'); document.getElementById("oyun-alani").style.display = "none"; document.getElementById("sonuc").style.display = "block"; document.getElementById("final-puan").innerText = puan + " Puan";
+  var od = document.getElementById("ozet-dogru"); if (od) od.innerText = dogruSayisi + " / 10";
+  var os = document.getElementById("ozet-seri"); if (os) os.innerText = maxSeri + "x";
   var yeniRekor = false; if (puan > enYuksekSkor) { enYuksekSkor = puan; localStorage.setItem("jarvis_rekor", enYuksekSkor); yeniRekor = true; }
   document.getElementById("yeni-rekor-etiket").style.display = yeniRekor ? "block" : "none"; var rozetler = JSON.parse(localStorage.getItem("jarvis_rozetler") || "{}");
   rozetler.ilk = true;
