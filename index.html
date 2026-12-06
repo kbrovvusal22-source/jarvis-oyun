@@ -35,9 +35,13 @@
   .kat-btn { background: rgba(0, 229, 255, 0.08); border: 1px solid rgba(0, 229, 255, 0.35); color: #9bb0d3; padding: 6px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; cursor: pointer; }
   .kat-btn.aktif { background: #00e5ff; color: #070b14; border-color: #00e5ff; }
   .rozet-kutu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(0, 229, 255, 0.2); }
-  .basarim { background: rgba(16, 34, 59, 0.7); border: 1px solid #2e4575; border-radius: 10px; padding: 6px 4px; font-size: 10px; color: #6c82a6; opacity: 0.45; }
-  .basarim.acik { border-color: #ffd700; color: #ffd700; background: rgba(255, 215, 0, 0.12); opacity: 1; }
-  .basarim-ikon { font-size: 16px; display: block; margin-bottom: 2px; }
+  .basarim { background: linear-gradient(145deg, #102038, #0a1324); border: 1px solid #243b66; border-radius: 14px; padding: 10px 4px 8px; font-size: 11px; font-weight: bold; color: #5b7299; opacity: 0.55; position: relative; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+  .basarim:active { transform: scale(0.95); }
+  .basarim.acik { border: 1.5px solid #ffd700; color: #ffe57f; background: linear-gradient(145deg, rgba(255, 215, 0, 0.18), rgba(255, 140, 0, 0.08)); box-shadow: 0 0 12px rgba(255, 215, 0, 0.25); opacity: 1; }
+  .basarim.acik::after { content: "✓"; position: absolute; top: 4px; right: 6px; font-size: 9px; background: #ffd700; color: #070b14; width: 13px; height: 13px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; }
+  .madalya-svg { width: 34px; height: 34px; margin: 0 auto 4px; display: block; filter: grayscale(100%); }
+  .basarim.acik .madalya-svg { filter: drop-shadow(0 2px 6px rgba(255, 215, 0, 0.5)); }
+  #rozet-bilgi { font-size: 11px; color: #00e5ff; margin-top: 8px; min-height: 15px; }
 </style>
 </head>
 <body>
@@ -56,7 +60,7 @@
       <button class="kat-btn" onclick="kategoriSec('Genel Kültür', this)">💡 Genel</button>
     </div>
     <button class="ana-btn" onclick="oyunuBaslat()">🚀 Yarışmaya Başla</button><button class="ikincil-btn" onclick="liderlikAc()">🏆 Liderlik Tablosu</button>
-    <div class="rozet-kutu" id="rozet-panel"></div>
+    <div class="rozet-kutu" id="rozet-panel"></div><div id="rozet-bilgi">Detay için bir madalyaya dokun</div>
   </div>
   <div id="oyun-alani" style="display:none; flex-direction:column; flex:1; justify-content:space-between;">
     <div class="ust-panel">
@@ -210,18 +214,20 @@ function rozetleriGuncelle() {
   if (rekor >= 1500) rozetler.efsane = true;
   localStorage.setItem("jarvis_rozetler", JSON.stringify(rozetler));
 
+  var svgDefs = "<svg width='0' height='0' style='position:absolute'><defs><linearGradient id='altin' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='#fff176'/><stop offset='50%' stop-color='#ffd700'/><stop offset='100%' stop-color='#ff8f00'/></linearGradient></defs></svg>";
   var liste = [
-    { id: "ilk", ikon: "🎯", ad: "İlk Adım" },
-    { id: "usta", ikon: "🧠", ad: "50 Soru" },
-    { id: "efsane", ikon: "👑", ad: "1500+ Puan" },
-    { id: "kombo", ikon: "🔥", ad: "4x Kombo" },
-    { id: "jokersiz", ikon: "🛡️", ad: "Jokersiz" },
-    { id: "tam", ikon: "💯", ad: "10/10 Tam" }
+    { id: "ilk", ad: "İlk Adım", aciklama: "İlk yarışmanı tamamla", svg: "<svg class='madalya-svg' viewBox='0 0 40 40'><path d='M13 4h14l-3 10h-8z' fill='#00e5ff'/><circle cx='20' cy='25' r='11' fill='url(#altin)' stroke='#fff' stroke-width='1.5'/><polygon points='20,18 22,23 27,23 23,26 24.5,31 20,28 15.5,31 17,26 13,23 18,23' fill='#070b14'/></svg>" },
+    { id: "usta", ad: "Bilgi Ustası", aciklama: "Toplam 50 soru çöz", svg: "<svg class='madalya-svg' viewBox='0 0 40 40'><polygon points='20,3 33,10 33,26 20,36 7,26 7,10' fill='url(#altin)' stroke='#fff' stroke-width='1.5'/><circle cx='20' cy='19' r='7' fill='#070b14'/><path d='M17 19l2 2 4-4' stroke='#ffd700' stroke-width='2' fill='none'/></svg>" },
+    { id: "efsane", ad: "1500+ Rekor", aciklama: "1500 puan barajını geç", svg: "<svg class='madalya-svg' viewBox='0 0 40 40'><path d='M6 28L9 13l7 6 4-10 4 10 7-6 3 15z' fill='url(#altin)' stroke='#fff' stroke-width='1.5'/><rect x='8' y='30' width='24' height='4' rx='2' fill='#00e5ff'/></svg>" },
+    { id: "kombo", ad: "4x Kombo", aciklama: "Arka arkaya 4 doğru cevap ver", svg: "<svg class='madalya-svg' viewBox='0 0 40 40'><circle cx='20' cy='20' r='15' fill='url(#altin)' stroke='#fff' stroke-width='1.5'/><polygon points='22,9 13,22 20,22 18,31 27,18 20,18' fill='#070b14'/></svg>" },
+    { id: "jokersiz", ad: "Jokersiz", aciklama: "Joker kullanmadan oyun bitir", svg: "<svg class='madalya-svg' viewBox='0 0 40 40'><path d='M20 4L33 9v11c0 8-5.5 14-13 16C12.5 34 7 28 7 20V9z' fill='url(#altin)' stroke='#fff' stroke-width='1.5'/><path d='M15 19l3.5 3.5L26 15' stroke='#070b14' stroke-width='2.5' fill='none'/></svg>" },
+    { id: "tam", ad: "10/10 Kusursuz", aciklama: "Tüm 10 soruyu doğru bil", svg: "<svg class='madalya-svg' viewBox='0 0 40 40'><polygon points='20,4 24,14 35,14 26,21 29,32 20,25 11,32 14,21 5,14 16,14' fill='url(#altin)' stroke='#fff' stroke-width='1.5'/><circle cx='20' cy='19' r='4' fill='#070b14'/></svg>" }
   ];
   var panel = document.getElementById("rozet-panel");
   if (!panel) return;
-  panel.innerHTML = liste.map(function(r) {
-    return "<div class='basarim" + (rozetler[r.id] ? " acik" : "") + "'><span class='basarim-ikon'>" + r.ikon + "</span>" + r.ad + "</div>";
+  panel.innerHTML = svgDefs + liste.map(function(r) {
+    var durum = rozetler[r.id] ? "Kazanıldı! (" + r.aciklama + ")" : "Kilitli: " + r.aciklama;
+    return "<div class='basarim" + (rozetler[r.id] ? " acik" : "") + "' onclick='document.getElementById(\"rozet-bilgi\").innerText=\"" + durum + "\"'>" + r.svg + r.ad + "</div>";
   }).join("");
 }
 setTimeout(rozetleriGuncelle, 300);
