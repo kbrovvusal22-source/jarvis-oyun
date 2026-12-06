@@ -31,6 +31,13 @@
   .ekran-kutu { text-align: center; width: 100%; background: #121c33; border: 2px solid #00e5ff; border-radius: 20px; padding: 28px 18px; margin: auto; }
   .ana-btn { background: linear-gradient(90deg, #00e5ff, #0088ff); color: #000; font-weight: bold; font-size: 17px; border: none; border-radius: 14px; padding: 16px; margin-top: 14px; width: 100%; }
   .ikincil-btn { background: rgba(0, 229, 255, 0.12); color: #00e5ff; border: 1px solid #00e5ff; font-weight: bold; font-size: 15px; border-radius: 14px; padding: 14px; margin-top: 10px; width: 100%; }
+.kat-secici { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 14px; }
+  .kat-btn { background: rgba(0, 229, 255, 0.08); border: 1px solid rgba(0, 229, 255, 0.35); color: #9bb0d3; padding: 6px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .kat-btn.aktif { background: #00e5ff; color: #070b14; border-color: #00e5ff; }
+  .rozet-kutu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(0, 229, 255, 0.2); }
+  .basarim { background: rgba(16, 34, 59, 0.7); border: 1px solid #2e4575; border-radius: 10px; padding: 6px 4px; font-size: 10px; color: #6c82a6; opacity: 0.45; }
+  .basarim.acik { border-color: #ffd700; color: #ffd700; background: rgba(255, 215, 0, 0.12); opacity: 1; }
+  .basarim-ikon { font-size: 16px; display: block; margin-bottom: 2px; }
 </style>
 </head>
 <body>
@@ -40,7 +47,16 @@
     <h2 style="color:#00e5ff; margin:0 0 6px 0;">J.A.R.V.I.S Arena</h2>
     <p id="hosgeldin-mesaj" style="color:#9bb0d3; font-size:14px; margin:0 0 16px 0;">Hoş geldin yarışmacı!</p>
     <div class="rozet" style="display:inline-block; margin-bottom:18px;">🏆 Rekorun: <span id="rekor-goster">0</span> Puan</div><div class="rozet" id="havuz-durum" style="display:inline-block; margin-bottom:18px; margin-left:6px;">📊 Yükleniyor...</div>
+    <div class="kat-secici" id="kat-secici">
+      <button class="kat-btn aktif" onclick="kategoriSec('Tümü', this)">🌐 Tümü</button>
+      <button class="kat-btn" onclick="kategoriSec('Bilim', this)">🔬 Bilim</button>
+      <button class="kat-btn" onclick="kategoriSec('Tarih', this)">🏛️ Tarih</button>
+      <button class="kat-btn" onclick="kategoriSec('Coğrafya', this)">🌍 Coğrafya</button>
+      <button class="kat-btn" onclick="kategoriSec('Kültür & Sanat', this)">🎨 Kültür</button>
+      <button class="kat-btn" onclick="kategoriSec('Genel Kültür', this)">💡 Genel</button>
+    </div>
     <button class="ana-btn" onclick="oyunuBaslat()">🚀 Yarışmaya Başla</button><button class="ikincil-btn" onclick="liderlikAc()">🏆 Liderlik Tablosu</button>
+    <div class="rozet-kutu" id="rozet-panel"></div>
   </div>
   <div id="oyun-alani" style="display:none; flex-direction:column; flex:1; justify-content:space-between;">
     <div class="ust-panel">
@@ -112,13 +128,21 @@ function havuzDurumuGuncelle() {
 }
 setTimeout(havuzDurumuGuncelle, 200);
 
+function kategoriSec(kat, btn) {
+  seciliKategori = kat;
+  document.querySelectorAll(".kat-btn").forEach(function(b) { b.classList.remove("aktif"); });
+  if (btn) btn.classList.add("aktif");
+}
+
 async function sorulariHazirla() {
   var cozulen = JSON.parse(localStorage.getItem("jarvis_cozulen_v3") || "[]");
-  var kalan = yedekHavuz.filter(function(item) { return cozulen.indexOf(item.s) === -1; });
+  var havuzFiltreli = (seciliKategori === "Tümü") ? yedekHavuz : yedekHavuz.filter(function(item) { return (item.k || "Genel Kültür") === seciliKategori; });
+  if (havuzFiltreli.length < 10) havuzFiltreli = yedekHavuz.slice();
+  var kalan = havuzFiltreli.filter(function(item) { return cozulen.indexOf(item.s) === -1; });
 
   if (kalan.length < 10) {
     cozulen = [];
-    kalan = yedekHavuz.slice();
+    kalan = havuzFiltreli.slice();
   }
 
   kalan.sort(function() { return 0.5 - Math.random(); });
@@ -146,11 +170,11 @@ function sesCal(tip) {
     else { osc.type = 'sine'; osc.frequency.setValueAtTime(880, t); gain.gain.setValueAtTime(0.12, t); gain.gain.exponentialRampToValueAtTime(0.01, t + 0.15); osc.start(t); osc.stop(t + 0.15); }
   } catch (e) {}
 }
-var sorular = [], indeks = 0, puan = 0, seri = 0, kilit = false, kalanSure = 15, zamanlayici = null;
+var sorular = [], indeks = 0, puan = 0, seri = 0, maxSeri = 0, dogruSayisi = 0, jokerKullanildi = false, seciliKategori = 'Tümü', kilit = false, kalanSure = 15, zamanlayici = null;
 async function oyunuBaslat() {
   document.getElementById("giris-ekrani").style.display = "none"; document.getElementById("sonuc").style.display = "none"; document.getElementById("oyun-alani").style.display = "flex";
   document.getElementById("soru").innerText = "Yepyeni sorular hazırlanıyor..."; document.getElementById("siklar").innerHTML = "";
-  sorular = await sorulariHazirla(); indeks = 0; puan = 0; seri = 0;
+  sorular = await sorulariHazirla(); indeks = 0; puan = 0; seri = 0; maxSeri = 0; dogruSayisi = 0; jokerKullanildi = false;
   document.getElementById("joker50").disabled = false; document.getElementById("jokerSure").disabled = false; document.getElementById("jokerPas").disabled = false;
   komboGuncelle(); soruGoster();
 }
@@ -169,18 +193,50 @@ function sureBitti() { if (kilit) return; kilit = true; seri = 0; komboGuncelle(
 function cevapKontrol(secilen, btn) {
   if (kilit) return; kilit = true; clearInterval(zamanlayici);
   var dogru = sorular[indeks].d, butonlar = document.getElementById("siklar").children;
-  if (secilen === dogru) { sesCal('dogru'); btn.classList.add("dogru"); seri++; puan += 100 + (kalanSure * 5) + ((seri >= 2) ? (seri * 15) : 0); document.getElementById("puan").innerText = puan + " Puan"; }
+  if (secilen === dogru) { sesCal('dogru'); btn.classList.add("dogru"); seri++; dogruSayisi++; if (seri > maxSeri) maxSeri = seri; puan += 100 + (kalanSure * 5) + ((seri >= 2) ? (seri * 15) : 0); document.getElementById("puan").innerText = puan + " Puan"; }
   else { sesCal('yanlis'); btn.classList.add("yanlis"); butonlar[dogru].classList.add("dogru"); seri = 0; }
   komboGuncelle(); setTimeout(sonrakiAdim, 1150);
 }
 function sonrakiAdim() { indeks++; if (indeks < sorular.length) soruGoster(); else bitir(); }
-function yuzdeElliKullan() { if (kilit) return; document.getElementById("joker50").disabled = true; sesCal('joker'); var dogru = sorular[indeks].d, butonlar = document.getElementById("siklar").children, yanlislar = [0, 1, 2, 3].filter(function(i) { return i !== dogru; }).sort(function() { return 0.5 - Math.random(); }); butonlar[yanlislar[0]].classList.add("gizli"); butonlar[yanlislar[1]].classList.add("gizli"); }
-function ekSureKullan() { if (kilit) return; document.getElementById("jokerSure").disabled = true; sesCal('joker'); kalanSure += 15; sureGuncelle(); }
+function yuzdeElliKullan() { jokerKullanildi = true; if (kilit) return; document.getElementById("joker50").disabled = true; sesCal('joker'); var dogru = sorular[indeks].d, butonlar = document.getElementById("siklar").children, yanlislar = [0, 1, 2, 3].filter(function(i) { return i !== dogru; }).sort(function() { return 0.5 - Math.random(); }); butonlar[yanlislar[0]].classList.add("gizli"); butonlar[yanlislar[1]].classList.add("gizli"); }
+function ekSureKullan() { jokerKullanildi = true; if (kilit) return; document.getElementById("jokerSure").disabled = true; sesCal('joker'); kalanSure += 15; sureGuncelle(); }
 function pasGecKullan() { if (kilit) return; kilit = true; clearInterval(zamanlayici); document.getElementById("jokerPas").disabled = true; sesCal('joker'); sorular[indeks] = Object.assign({}, yedekHavuz[Math.floor(Math.random() * yedekHavuz.length)], { kat: "⏭️ Yedek Soru" }); soruGoster(); }
+function rozetleriGuncelle() {
+  var rozetler = JSON.parse(localStorage.getItem("jarvis_rozetler") || "{}");
+  var cozulen = JSON.parse(localStorage.getItem("jarvis_cozulen_v3") || "[]");
+  var rekor = parseInt(localStorage.getItem("jarvis_rekor") || "0");
+  if (cozulen.length >= 10) rozetler.ilk = true;
+  if (cozulen.length >= 50) rozetler.usta = true;
+  if (rekor >= 1500) rozetler.efsane = true;
+  localStorage.setItem("jarvis_rozetler", JSON.stringify(rozetler));
+
+  var liste = [
+    { id: "ilk", ikon: "🎯", ad: "İlk Adım" },
+    { id: "usta", ikon: "🧠", ad: "50 Soru" },
+    { id: "efsane", ikon: "👑", ad: "1500+ Puan" },
+    { id: "kombo", ikon: "🔥", ad: "4x Kombo" },
+    { id: "jokersiz", ikon: "🛡️", ad: "Jokersiz" },
+    { id: "tam", ikon: "💯", ad: "10/10 Tam" }
+  ];
+  var panel = document.getElementById("rozet-panel");
+  if (!panel) return;
+  panel.innerHTML = liste.map(function(r) {
+    return "<div class='basarim" + (rozetler[r.id] ? " acik" : "") + "'><span class='basarim-ikon'>" + r.ikon + "</span>" + r.ad + "</div>";
+  }).join("");
+}
+setTimeout(rozetleriGuncelle, 300);
+
 function bitir() {
   clearInterval(zamanlayici); sesCal('dogru'); document.getElementById("oyun-alani").style.display = "none"; document.getElementById("sonuc").style.display = "block"; document.getElementById("final-puan").innerText = puan + " Puan";
   var yeniRekor = false; if (puan > enYuksekSkor) { enYuksekSkor = puan; localStorage.setItem("jarvis_rekor", enYuksekSkor); yeniRekor = true; }
-  document.getElementById("yeni-rekor-etiket").style.display = yeniRekor ? "block" : "none"; skorKaydetBulut(kullaniciAdi, puan, dogruSayisi);
+  document.getElementById("yeni-rekor-etiket").style.display = yeniRekor ? "block" : "none"; var rozetler = JSON.parse(localStorage.getItem("jarvis_rozetler") || "{}");
+  rozetler.ilk = true;
+  if (maxSeri >= 4) rozetler.kombo = true;
+  if (!jokerKullanildi && dogruSayisi >= 5) rozetler.jokersiz = true;
+  if (dogruSayisi === 10) rozetler.tam = true;
+  localStorage.setItem("jarvis_rozetler", JSON.stringify(rozetler));
+  rozetleriGuncelle();
+  skorKaydetBulut(kullaniciAdi, puan, dogruSayisi);
   document.getElementById("yorum").innerText = puan >= 1300 ? "Efsanevi! J.A.R.V.I.S seviyesinde bilgi birikimi!" : "Harika yarıştın! Tekrar deneyip rekorunu geliştirebilirsin.";
 }
 

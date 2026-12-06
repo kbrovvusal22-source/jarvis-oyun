@@ -7,7 +7,8 @@ var havuz = [
       "Neptün",
       "Uranüs"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Bilim"
   },
   {
     "s": "İstiklal Marşı bestecisi kimdir?",
@@ -17,7 +18,8 @@ var havuz = [
       "Cemal Reşit Rey",
       "Münir Nurettin Selçuk"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Kültür & Sanat"
   },
   {
     "s": "Periyodik tabloda Au simgesi hangi elementtir?",
@@ -27,7 +29,8 @@ var havuz = [
       "Altın",
       "Alüminyum"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Bilim"
   },
   {
     "s": "Türkiye yüzölçümü en büyük gölü hangisidir?",
@@ -37,7 +40,8 @@ var havuz = [
       "Eğirdir Gölü",
       "Van Gölü"
     ],
-    "d": 3
+    "d": 3,
+    "k": "Coğrafya"
   },
   {
     "s": "Kızıl Gezegen olarak bilinen gezegen hangisidir?",
@@ -47,7 +51,8 @@ var havuz = [
       "Merkür",
       "Jüpiter"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Bilim"
   },
   {
     "s": "Işık hızı saniyede yaklaşık kaç kilometredir?",
@@ -57,7 +62,8 @@ var havuz = [
       "500.000 km",
       "1.000.000 km"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Genel Kültür"
   },
   {
     "s": "Mona Lisa tablosu hangi müzede sergilenmektedir?",
@@ -67,7 +73,8 @@ var havuz = [
       "Louvre Müzesi",
       "Vatikan Müzesi"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Kültür & Sanat"
   },
   {
     "s": "İnsan vücudundaki en sert madde nedir?",
@@ -77,7 +84,8 @@ var havuz = [
       "Kafatası",
       "Tırnak"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Genel Kültür"
   },
   {
     "s": "Python programlama dilinin yaratıcısı kimdir?",
@@ -87,7 +95,8 @@ var havuz = [
       "James Gosling",
       "Dennis Ritchie"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Genel Kültür"
   },
   {
     "s": "Hangisi yenilenebilir bir enerji kaynağı değildir?",
@@ -97,7 +106,8 @@ var havuz = [
       "Doğalgaz",
       "Jeotermal"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Genel Kültür"
   },
   {
     "s": "Dünyanın en derin okyanus çukuru hangisidir?",
@@ -107,7 +117,8 @@ var havuz = [
       "Tonga Çukuru",
       "Porto Riko Çukuru"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Coğrafya"
   },
   {
     "s": "Fatih Sultan Mehmet İstanbul u kaç yılında fethetmiştir?",
@@ -117,7 +128,8 @@ var havuz = [
       "1299",
       "1923"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Tarih"
   },
   {
     "s": "Hangi gezegenin halkaları en belirgindir?",
@@ -127,7 +139,8 @@ var havuz = [
       "Satürn",
       "Venüs"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Bilim"
   },
   {
     "s": "Türkiye nin en yüksek dağı hangisidir?",
@@ -137,7 +150,8 @@ var havuz = [
       "Ağrı Dağı",
       "Kaçkar Dağı"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Coğrafya"
   },
   {
     "s": "İlk uzaya çıkan insan kimdir?",
@@ -147,7 +161,8 @@ var havuz = [
       "Buzz Aldrin",
       "Alan Shepard"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Bilim"
   },
   {
     "s": "Dünyanın en uzun nehri hangisidir?",
@@ -157,7 +172,8 @@ var havuz = [
       "Missisipi",
       "Yangtze"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Genel Kültür"
   },
   {
     "s": "Hangi ülkenin başkenti Tokyo dur?",
@@ -167,7 +183,8 @@ var havuz = [
       "Japonya",
       "Tayland"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Coğrafya"
   },
   {
     "s": "İnsan kalbi kaç odacıktan oluşur?",
@@ -177,7 +194,8 @@ var havuz = [
       "4",
       "5"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Genel Kültür"
   },
   {
     "s": "Telefonu icat eden bilim insanı kimdir?",
@@ -187,7 +205,8 @@ var havuz = [
       "Alexander Graham Bell",
       "Guglielmo Marconi"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Bilim"
   },
   {
     "s": "Hangisi bir programlama dili değildir?",
@@ -197,7 +216,8 @@ var havuz = [
       "HTML",
       "Ruby"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Genel Kültür"
   },
   {
     "s": "Türkiye nin kaç coğrafi bölgesi vardır?",
@@ -207,7 +227,8 @@ var havuz = [
       "7",
       "8"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Genel Kültür"
   },
   {
     "s": "Hangi element oda sıcaklığında sıvı halde bulunan metaldir?",
@@ -217,7 +238,8 @@ var havuz = [
       "Çinko",
       "Kurşun"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Bilim"
   },
   {
     "s": "Satrançta başlangıçta her oyuncunun kaç taşı vardır?",
@@ -227,7 +249,8 @@ var havuz = [
       "18",
       "20"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Kültür & Sanat"
   },
   {
     "s": "Yerçekimi kanununu keşfeden bilim insanı kimdir?",
@@ -237,7 +260,8 @@ var havuz = [
       "Galileo Galilei",
       "Stephen Hawking"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Bilim"
   },
   {
     "s": "Hangi kıta hem kuzey hem güney yarım kürede yer alır?",
@@ -247,7 +271,8 @@ var havuz = [
       "Antarktika",
       "Avustralya"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Coğrafya"
   },
   {
     "s": "Nobel ödülleri hangi ülkede verilmektedir?",
@@ -257,7 +282,8 @@ var havuz = [
       "Norveç",
       "Almanya"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Coğrafya"
   },
   {
     "s": "Dünyanın en büyük okyanusu hangisidir?",
@@ -267,7 +293,8 @@ var havuz = [
       "Büyük Okyanus",
       "Arktik Okyanusu"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Coğrafya"
   },
   {
     "s": "İnsan vücudunda kanı temizleyen organ hangisidir?",
@@ -277,7 +304,8 @@ var havuz = [
       "Pankreas",
       "Dalak"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Bilim"
   },
   {
     "s": "Hangi gezegen Güneş e en yakındır?",
@@ -287,7 +315,8 @@ var havuz = [
       "Merkür",
       "Dünya"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Bilim"
   },
   {
     "s": "Su kaç derecede donar?",
@@ -297,7 +326,8 @@ var havuz = [
       "4°C",
       "10°C"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Bilim"
   },
   {
     "s": "Avrupa Birliği nin başkenti sayılan şehir hangisidir?",
@@ -307,7 +337,8 @@ var havuz = [
       "Brüksel",
       "Viyana"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Coğrafya"
   },
   {
     "s": "Hangisi bir asal sayıdır?",
@@ -317,7 +348,8 @@ var havuz = [
       "17",
       "21"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Genel Kültür"
   },
   {
     "s": "Osmanlı Devleti nin kurucusu kimdir?",
@@ -327,7 +359,8 @@ var havuz = [
       "Ertuğrul Gazi",
       "Yıldırım Bayezid"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Tarih"
   },
   {
     "s": "DNA nın açılımı nedir?",
@@ -337,7 +370,8 @@ var havuz = [
       "Dinamik Nükleer Asit",
       "Doğal Nükleik Asit"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Bilim"
   },
   {
     "s": "Dünyanın en kalabalık ülkesi hangisidir?",
@@ -347,7 +381,8 @@ var havuz = [
       "Hindistan",
       "Endonezya"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Coğrafya"
   },
   {
     "s": "Basketbolda bir takım sahada kaç oyuncuyla yer alır?",
@@ -357,7 +392,8 @@ var havuz = [
       "6",
       "7"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Coğrafya"
   },
   {
     "s": "Hangi vitamin güneş ışığından sentezlenir?",
@@ -367,7 +403,8 @@ var havuz = [
       "C Vitamini",
       "D Vitamini"
     ],
-    "d": 3
+    "d": 3,
+    "k": "Bilim"
   },
   {
     "s": "Türkiye nin en kalabalık ikinci şehri hangisidir?",
@@ -377,7 +414,8 @@ var havuz = [
       "Bursa",
       "Antalya"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Genel Kültür"
   },
   {
     "s": "Ses boşlukta yayılır mı?",
@@ -387,7 +425,8 @@ var havuz = [
       "Sadece soğukta yayılır",
       "Sadece sıcakta yayılır"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Bilim"
   },
   {
     "s": "Kürk Mantolu Madonna kitabının yazarı kimdir?",
@@ -397,7 +436,8 @@ var havuz = [
       "Orhan Pamuk",
       "Ahmet Hamdi Tanpınar"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Kültür & Sanat"
   },
   {
     "s": "Rembrandt van Rijn'in \"Gece Nöbeti\" adlı tablosu hangi sanat akımının bir parçasıdır?",
@@ -407,7 +447,8 @@ var havuz = [
       "Sürrealizm",
       "Barok"
     ],
-    "d": 3
+    "d": 3,
+    "k": "Kültür & Sanat"
   },
   {
     "s": "Ermenistan'ın başkenti neresidir?",
@@ -417,7 +458,8 @@ var havuz = [
       "Vilnius",
       "Erivan"
     ],
-    "d": 3
+    "d": 3,
+    "k": "Coğrafya"
   },
   {
     "s": "Nörofizyoloji neyi inceler?",
@@ -427,7 +469,8 @@ var havuz = [
       "Sembollerin veya bir dizi sembolün incelenmesini ve yorumlanmasını",
       "Kilise mimarisi ve dekorasyonunu veya ayrı ayrı Hristiyan Kilisesini"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Genel Kültür"
   },
   {
     "s": "Hangi tenisçi 1999 yılında Paris'te son Grand Slam Turnuvasını kazanmıştır?",
@@ -437,7 +480,8 @@ var havuz = [
       "Venus Williams",
       "Steffi Graf"
     ],
-    "d": 3
+    "d": 3,
+    "k": "Tarih"
   },
   {
     "s": "Dünya Yetmez filminde James Bond rolünü kim oynadı?",
@@ -447,7 +491,8 @@ var havuz = [
       "George Lazenby",
       "Timothy Dalton"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Kültür & Sanat"
   },
   {
     "s": "Niall Horan hangi grubun üyesiydi?",
@@ -457,7 +502,8 @@ var havuz = [
       "NWA",
       "The Beatles"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Genel Kültür"
   },
   {
     "s": "\"Madame Bovary\"yi hangi yazar yazmıştır?",
@@ -467,7 +513,8 @@ var havuz = [
       "Anatole France",
       "Guy de Maupassant"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Coğrafya"
   },
   {
     "s": "Fences filminde Rose Maxson karakterini canlandıran hangi oyuncu En İyi Yardımcı Kadın Oyuncu Akademi Ödülü'nü kazandı?",
@@ -477,7 +524,8 @@ var havuz = [
       "Viola Davis",
       "Nicole Kidman"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Kültür & Sanat"
   },
   {
     "s": "\"Denizler Altında Yirmi Bin Fersah\"ı hangi yazar yazmıştır?",
@@ -487,7 +535,8 @@ var havuz = [
       "Edgar Rice Burroughs",
       "Jules Verne"
     ],
-    "d": 3
+    "d": 3,
+    "k": "Coğrafya"
   },
   {
     "s": "Deltiyoloji neyin çalışmasıdır?",
@@ -497,7 +546,8 @@ var havuz = [
       "Sosyal normlardaki değişiklikler",
       "Etik"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Genel Kültür"
   },
   {
     "s": "Bu maddelerden hangisi tütünün bir parçasıdır?",
@@ -507,7 +557,8 @@ var havuz = [
       "Afyon",
       "Nikotin"
     ],
-    "d": 3
+    "d": 3,
+    "k": "Genel Kültür"
   },
   {
     "s": "Dört yaş ve altı dişi at için hangi terim kullanılır?",
@@ -517,7 +568,8 @@ var havuz = [
       "Dişi tay",
       "Kısrak"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Genel Kültür"
   },
   {
     "s": "\"Joanie'nin İlk Öpücüğü\" ve \"Richie Neredeyse Ölüyor\" hangi sitcom dizisinin bölümleridir?",
@@ -527,7 +579,8 @@ var havuz = [
       "Simpsonlar",
       "The Big Bang Theory"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Genel Kültür"
   },
   {
     "s": "2013 yılında kim görevinden istifa etti?",
@@ -537,7 +590,8 @@ var havuz = [
       "Papa Benediktus",
       "Nelson Mandela"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Tarih"
   },
   {
     "s": "Kuzuların Sessizliği filminin konusu nedir?",
@@ -547,7 +601,8 @@ var havuz = [
       "Eski bir neo-Nazi, kardeşinin kendi izlediği yoldan gitmesini engellemeye çalışır.",
       "Genç bir FBI öğrencisi, başka bir seri katili yakalamak için bir yamyamdan yardım almak zorundadır."
     ],
-    "d": 3
+    "d": 3,
+    "k": "Bilim"
   },
   {
     "s": "Pedoloji neyin bilimidir?",
@@ -557,7 +612,8 @@ var havuz = [
       "UFO'lar",
       "Mikroorganizmalar"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Bilim"
   },
   {
     "s": "Bu ülkelerden hangisi Çek Cumhuriyeti ile sınır komşusudur?",
@@ -567,7 +623,8 @@ var havuz = [
       "Hırvatistan",
       "Macaristan"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Tarih"
   },
   {
     "s": "Sonja Henie hangi sporla ilişkilendirilir?",
@@ -577,7 +634,8 @@ var havuz = [
       "Artistik patinaj",
       "Motor Sporları"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Genel Kültür"
   },
   {
     "s": "Hangi kitapta \"Stephen Dedalus\" karakteri yer almaktadır?",
@@ -587,7 +645,8 @@ var havuz = [
       "Genç Bir Sanatçının Portresi",
       "İlişkinin Sonu"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Kültür & Sanat"
   },
   {
     "s": "Solo bir single'ı listelere giren ilk Spice Girl hangisiydi?",
@@ -597,7 +656,8 @@ var havuz = [
       "Mel B",
       "Emma Bunton"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Genel Kültür"
   },
   {
     "s": "Hangi bilimsel terim -273 Santigrat derece sıcaklığı ifade eder?",
@@ -607,7 +667,8 @@ var havuz = [
       "Mutlak sıfır",
       "Dönüşü olmayan nokta"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Bilim"
   },
   {
     "s": "\"Uçan Hollandalı\" operasını kim yazmıştır?",
@@ -617,7 +678,8 @@ var havuz = [
       "Hoffman",
       "Schneider"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Genel Kültür"
   },
   {
     "s": "\"İkinci Vakıf\"ı hangi yazar yazmıştır?",
@@ -627,7 +689,8 @@ var havuz = [
       "Stephen King",
       "Ursula K. Le Guin"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Kültür & Sanat"
   },
   {
     "s": "Bunlardan hangisi bir tenis turnuvasıdır?",
@@ -637,7 +700,8 @@ var havuz = [
       "Le Mans 24 Saat Yarışı",
       "Presidents Cup"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Genel Kültür"
   },
   {
     "s": "Sekoya Ulusal Ormanı hangi ABD eyaletinde bulunmaktadır?",
@@ -647,7 +711,8 @@ var havuz = [
       "Kaliforniya",
       "Florida"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Genel Kültür"
   },
   {
     "s": "Paul McCartney'nin \"Martha My Dear\" şarkısına ilham veren gerçek Martha kimdi?",
@@ -657,7 +722,8 @@ var havuz = [
       "İkinci kişiliği",
       "Annesi"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Kültür & Sanat"
   },
   {
     "s": "Telefonu Kim İcat Etti?",
@@ -667,7 +733,8 @@ var havuz = [
       "Claude Decibel",
       "Thomas Edison"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Genel Kültür"
   },
   {
     "s": "Hangi Hintli besteci \"Milyoner\" filmiyle iki Akademi Ödülü kazandı?",
@@ -677,7 +744,8 @@ var havuz = [
       "Ilaiyaraaja",
       "Hans Zimmer"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Kültür & Sanat"
   },
   {
     "s": "Pekin'deki hangi saray kompleksi yaklaşık beş yüzyıl boyunca Çin imparatorlarına ev sahipliği yapmıştır?",
@@ -687,7 +755,8 @@ var havuz = [
       "Yasak Şehir",
       "Potala Sarayı"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Tarih"
   },
   {
     "s": "Portekiz savaşı gemisi hangi tür bir koloni organizmasıdır?",
@@ -697,7 +766,8 @@ var havuz = [
       "Bir deniz süngeri",
       "Bir mercan resifi"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Bilim"
   },
   {
     "s": "Rozetta Taşı hangi ülkede bulunmuştur?",
@@ -707,7 +777,8 @@ var havuz = [
       "Yunanistan",
       "Avustralya"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Coğrafya"
   },
   {
     "s": "Hangi matematik terimi bir dizideki orta sayıya atıfta bulunur?",
@@ -717,7 +788,8 @@ var havuz = [
       "Mod",
       "Aralık"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Genel Kültür"
   },
   {
     "s": "Epsom tuzunu oluşturan kimyasal bileşik nedir?",
@@ -727,7 +799,8 @@ var havuz = [
       "Potasyum hidrojen tartarat",
       "Kalsiyum magnezyum karbonat"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Bilim"
   },
   {
     "s": "Palinoloji neyi inceler?",
@@ -737,7 +810,8 @@ var havuz = [
       "uyuşturucular",
       "polen"
     ],
-    "d": 3
+    "d": 3,
+    "k": "Genel Kültür"
   },
   {
     "s": "Yasak Şehir hangi ülkede bulunur?",
@@ -747,7 +821,8 @@ var havuz = [
       "Küba",
       "Suudi Arabistan"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Coğrafya"
   },
   {
     "s": "Kurtuluş Günü'nü hangi yönetmen yönetmiştir?",
@@ -757,7 +832,8 @@ var havuz = [
       "Martin Scorsese",
       "Steven Spielberg"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Kültür & Sanat"
   },
   {
     "s": "Beyaz Nil'in kaynağı hangi göldür?",
@@ -767,7 +843,8 @@ var havuz = [
       "Malavi Gölü",
       "Huron Gölü"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Coğrafya"
   },
   {
     "s": "Prostat aşağıdakilerden hangisinin üretimine katkıda bulunur?",
@@ -777,7 +854,8 @@ var havuz = [
       "Sperm",
       "Kan hücreleri"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Genel Kültür"
   },
   {
     "s": "\"Böylece bir öpücükle ölüyorum\" son sözleri olan kişi kimdir?",
@@ -787,7 +865,8 @@ var havuz = [
       "Macbeth",
       "Romeo"
     ],
-    "d": 3
+    "d": 3,
+    "k": "Genel Kültür"
   },
   {
     "s": "Hangi Avrupa başkenti Küçük Deniz Kızı heykeli ile ilişkilendirilir?",
@@ -797,7 +876,8 @@ var havuz = [
       "Amsterdam",
       "Oslo"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Coğrafya"
   },
   {
     "s": "Kazablanka hangi ülkede bulunan bir şehirdir?",
@@ -807,7 +887,8 @@ var havuz = [
       "Nijerya",
       "Sudan"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Coğrafya"
   },
   {
     "s": "Exxon 1999 yılında hangi petrol şirketiyle birleşmiştir?",
@@ -817,7 +898,8 @@ var havuz = [
       "Shell",
       "BP"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Tarih"
   },
   {
     "s": "American Airlines logosunu hangi hayvanla ilişkilendirirsiniz?",
@@ -827,7 +909,8 @@ var havuz = [
       "Yarasa",
       "Kartal"
     ],
-    "d": 3
+    "d": 3,
+    "k": "Genel Kültür"
   },
   {
     "s": "Hangi İngiliz rock grubu \"The Division Bell\" adlı stüdyo albümünü çıkarmıştır?",
@@ -837,7 +920,8 @@ var havuz = [
       "Rudimental",
       "The Alan Parsons Project"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Genel Kültür"
   },
   {
     "s": "Hindu Trimurti'yi oluşturan üç tanrı hangileridir?",
@@ -847,7 +931,8 @@ var havuz = [
       "İndra, Agni ve Varuna",
       "Krişna, Rama ve Ganeşa"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Genel Kültür"
   },
   {
     "s": "Charles Darwin hangi ünlü gemiyle seyahat etmiştir?",
@@ -857,7 +942,8 @@ var havuz = [
       "HMS Terrier",
       "HMS Retriever"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Genel Kültür"
   },
   {
     "s": "Robin Hood'un Maceraları filminde Robin Hood rolünü hangi aktör oynamıştır?",
@@ -867,7 +953,8 @@ var havuz = [
       "Robert Mitchum",
       "Clint Eastwood"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Kültür & Sanat"
   },
   {
     "s": "Türkiye bayrağı neye benziyor?",
@@ -877,7 +964,8 @@ var havuz = [
       "Kırmızı zemin üzerinde beyaz bir hilal ve yıldız.",
       "Sol üst köşede beş sarı yıldız bulunan kırmızı renkli."
     ],
-    "d": 2
+    "d": 2,
+    "k": "Genel Kültür"
   },
   {
     "s": "M.S. 79 yılında Vezüv Yanardağı'ndan çıkan volkanik külün altında kalan Roma şehri hangisidir?",
@@ -887,7 +975,8 @@ var havuz = [
       "Cenova",
       "Ostia"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Tarih"
   },
   {
     "s": "Chrissie Hynde seksenlerin başında hangi gruptaydı?",
@@ -897,7 +986,8 @@ var havuz = [
       "Journey",
       "The Pretenders"
     ],
-    "d": 3
+    "d": 3,
+    "k": "Genel Kültür"
   },
   {
     "s": "Mart, Nisan ve Mayıs aylarındaki toplam gün sayısı kaçtır?",
@@ -907,7 +997,8 @@ var havuz = [
       "91",
       "89"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Genel Kültür"
   },
   {
     "s": "Ontoloji neyin çalışmasıdır?",
@@ -917,7 +1008,8 @@ var havuz = [
       "kasların bilimsel çalışması",
       "toprağın yaşam üzerindeki etkisini inceleyen bir toprak bilimi dalı"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Genel Kültür"
   },
   {
     "s": "Hangi metal grubunun solisti Ozzy Osbourne'dur?",
@@ -927,7 +1019,8 @@ var havuz = [
       "Black Sabbath",
       "Poison"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Genel Kültür"
   },
   {
     "s": "Bunlardan hangisi Meksika yemeği değildir?",
@@ -937,7 +1030,8 @@ var havuz = [
       "Enchilada",
       "Pozole"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Genel Kültür"
   },
   {
     "s": "Gladyatör hangi yılda vizyona girdi?",
@@ -947,7 +1041,8 @@ var havuz = [
       "1997",
       "2006"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Genel Kültür"
   },
   {
     "s": "2001 sonbaharında ABD'de postalanan mektuplar yoluyla hangi bakteriyel hastalık yayılmıştır?",
@@ -957,7 +1052,8 @@ var havuz = [
       "Veba",
       "Tüberküloz"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Genel Kültür"
   },
   {
     "s": "Golf Akıntısı hangi okyanusta akar?",
@@ -967,7 +1063,8 @@ var havuz = [
       "Pasifik",
       "Arktik"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Coğrafya"
   },
   {
     "s": "1981 yılında Lee Dorsey'in \"Working in the Coal Mine\" adlı şarkısını hangi Amerikan new wave grubu cover'ladı?",
@@ -977,7 +1074,8 @@ var havuz = [
       "Talking Heads",
       "Oingo Boingo"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Tarih"
   },
   {
     "s": "Teksas eyalet mührünün, bayrağının ve takma adının merkezinde ne vardır?",
@@ -987,7 +1085,8 @@ var havuz = [
       "Bir nehir",
       "Bir güneş"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Genel Kültür"
   },
   {
     "s": "Bu hayvanlardan hangisini Nestlé logosunda bulabilirsiniz?",
@@ -997,7 +1096,8 @@ var havuz = [
       "Balık",
       "Kuş"
     ],
-    "d": 3
+    "d": 3,
+    "k": "Genel Kültür"
   },
   {
     "s": "Hangi Amerikan rock grubu \"Good Vibrations\" şarkısını çıkarmıştır?",
@@ -1007,7 +1107,8 @@ var havuz = [
       "The Beach Boys",
       "Jan ve Dean"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Kültür & Sanat"
   },
   {
     "s": "Hangi metal İspanyolca \"plata\" terimine karşılık gelir?",
@@ -1017,7 +1118,8 @@ var havuz = [
       "Altın",
       "Bakır"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Genel Kültür"
   },
   {
     "s": "1773 yılında hangi şehirde devrimci bir \"Çay Partisi\" düzenlenmiştir?",
@@ -1027,7 +1129,8 @@ var havuz = [
       "Boston",
       "Ohio"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Tarih"
   },
   {
     "s": "1973-74 yıllarındaki \"Zebra cinayetleri\" hangi ABD şehrinde gerçekleşti?",
@@ -1037,7 +1140,8 @@ var havuz = [
       "Chicago",
       "New York"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Genel Kültür"
   },
   {
     "s": "Bir ülkede yaşayan tüm insanların sayıldığı, hükümet tarafından yürütülen sürece ne ad verilir?",
@@ -1047,7 +1151,8 @@ var havuz = [
       "Anket",
       "Nüfus kaydı"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Coğrafya"
   },
   {
     "s": "Hangi Güney Amerika çölü, Dünya üzerindeki en kurak kutup dışı çöl olarak kabul edilir?",
@@ -1057,7 +1162,8 @@ var havuz = [
       "Monte Çölü",
       "Patagonya Çölü"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Coğrafya"
   },
   {
     "s": "Bu markalardan hangisinin logosunda bir tavus kuşu vardır?",
@@ -1067,7 +1173,8 @@ var havuz = [
       "ING Grubu",
       "Porsche"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Genel Kültür"
   },
   {
     "s": "Hangi hastalık adını Latince yengeç kelimesinden almaktadır?",
@@ -1077,7 +1184,8 @@ var havuz = [
       "Kanser",
       "Diyabet"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Genel Kültür"
   },
   {
     "s": "Rushmore Dağı hangi eyalette bulunmaktadır?",
@@ -1087,7 +1195,8 @@ var havuz = [
       "Kaliforniya",
       "Güney Dakota"
     ],
-    "d": 3
+    "d": 3,
+    "k": "Coğrafya"
   },
   {
     "s": "Birleşik Krallık'taki en yüksek dağ hangisidir?",
@@ -1097,7 +1206,8 @@ var havuz = [
       "Scafell Pike",
       "Ben Nevis"
     ],
-    "d": 3
+    "d": 3,
+    "k": "Tarih"
   },
   {
     "s": "1964 tarihli Medeni Haklar Yasası'nı hangi başkan imzalamıştır?",
@@ -1107,7 +1217,8 @@ var havuz = [
       "John F. Kennedy",
       "Lyndon B. Johnson"
     ],
-    "d": 3
+    "d": 3,
+    "k": "Tarih"
   },
   {
     "s": "Üçüncü Adam filminde Harry Lime karakterini hangi oyuncu canlandırmıştır?",
@@ -1117,7 +1228,8 @@ var havuz = [
       "Humphrey Bogart",
       "Orson Welles"
     ],
-    "d": 3
+    "d": 3,
+    "k": "Coğrafya"
   },
   {
     "s": "Hangi içecek Schooner bardağında servis edilir?",
@@ -1127,7 +1239,8 @@ var havuz = [
       "Brendi",
       "Viski"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Coğrafya"
   },
   {
     "s": "Rusya'nın başlıca iç güvenlik teşkilatının adı nedir?",
@@ -1137,7 +1250,8 @@ var havuz = [
       "Savunma Bakanlığı",
       "İçişleri Bakanlığı"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Genel Kültür"
   },
   {
     "s": "Operada solo şarkı için kullanılan terim nedir?",
@@ -1147,7 +1261,8 @@ var havuz = [
       "Aryo",
       "Düet"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Coğrafya"
   },
   {
     "s": "Osmanlı İmparatorluğu en geniş toprak sınırlarına ne zaman ulaşmıştır?",
@@ -1157,7 +1272,8 @@ var havuz = [
       "1916",
       "1683"
     ],
-    "d": 3
+    "d": 3,
+    "k": "Tarih"
   },
   {
     "s": "Picasso'nun milliyeti nedir?",
@@ -1167,7 +1283,8 @@ var havuz = [
       "Portekizli",
       "Andorralı"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Genel Kültür"
   },
   {
     "s": "\"My Heart Will Go On\" şarkısını hangi Kanadalı şarkıcı çıkarmıştır?",
@@ -1177,7 +1294,8 @@ var havuz = [
       "Céline Dion",
       "Alanis Morissette"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Coğrafya"
   },
   {
     "s": "Yere yayılan bitkiler nasıl büyür?",
@@ -1187,7 +1305,8 @@ var havuz = [
       "Dikey yüzeylere tırmanırlar",
       "Hayvanlara tutunurlar"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Genel Kültür"
   },
   {
     "s": "Hangi enerji içeceği markası Krating Daeng adlı bir Tayland toniğinden uyarlanmıştır?",
@@ -1197,7 +1316,8 @@ var havuz = [
       "Monster Energy",
       "Lucozade"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Genel Kültür"
   },
   {
     "s": "Hangi ülke Cebelitarık Boğazı ile İspanya'dan ayrılmaktadır?",
@@ -1207,7 +1327,8 @@ var havuz = [
       "Libya",
       "Tunus"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Coğrafya"
   },
   {
     "s": "Dezmoloji neyin çalışmasıdır?",
@@ -1217,7 +1338,8 @@ var havuz = [
       "Kelebekler ve güveler",
       "Bilinemeyen şeyler"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Genel Kültür"
   },
   {
     "s": "İskoçya'nın başkenti neresidir?",
@@ -1227,7 +1349,8 @@ var havuz = [
       "Edinburgh",
       "Cardiff"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Coğrafya"
   },
   {
     "s": "Hangi makarnanın adı \"Kalemler\" anlamına gelir?",
@@ -1237,7 +1360,8 @@ var havuz = [
       "Ravioli",
       "Orecchiette"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Genel Kültür"
   },
   {
     "s": "Curitiba şehri hangi ülkede bulunmaktadır?",
@@ -1247,7 +1371,8 @@ var havuz = [
       "Peru",
       "Bahamalar"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Coğrafya"
   },
   {
     "s": "Hangi Amerikan rock grubu \"About a Girl\" adlı şarkıyı çıkarmıştır?",
@@ -1257,7 +1382,8 @@ var havuz = [
       "Pearl Jam",
       "Stone Temple Pilots"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Kültür & Sanat"
   },
   {
     "s": "Safra hangi organda üretilir?",
@@ -1267,7 +1393,8 @@ var havuz = [
       "Mesane",
       "Kalp"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Bilim"
   },
   {
     "s": "Gitarist Slash en çok hangi rock grubunda çalmasıyla bilinir?",
@@ -1277,7 +1404,8 @@ var havuz = [
       "The Ramones",
       "Sex Pistols"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Genel Kültür"
   },
   {
     "s": "Küçük kızıl geyik, hangi kıtada bulunan tek geyik türüdür?",
@@ -1287,7 +1415,8 @@ var havuz = [
       "Asya",
       "Afrika"
     ],
-    "d": 3
+    "d": 3,
+    "k": "Coğrafya"
   },
   {
     "s": "Sir Stamford Raffles hangi Asya ülkesini kurmuştur?",
@@ -1297,7 +1426,8 @@ var havuz = [
       "Singapur",
       "Tayvan"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Coğrafya"
   },
   {
     "s": "Hangi Kanada şehri, A. A. Milne'in Winnie the Pooh karakterine ilham veren gerçek ayıya adını vermiştir?",
@@ -1307,7 +1437,8 @@ var havuz = [
       "Vancouver",
       "Toronto"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Coğrafya"
   },
   {
     "s": "Pekin ördeği nasıl hazırlanır?",
@@ -1317,7 +1448,8 @@ var havuz = [
       "Haşlanarak",
       "Buharda"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Genel Kültür"
   },
   {
     "s": "1977 tarihli \"Out of the Blue\" albümünü hangi grup çıkarmıştır?",
@@ -1327,7 +1459,8 @@ var havuz = [
       "Electric Light Orchestra",
       "Supertramp"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Tarih"
   },
   {
     "s": "Vişnu'nun bir enkarnasyonu olan hangi Hindu tanrısı sevgi ve şefkatle ilişkilendirilir?",
@@ -1337,7 +1470,8 @@ var havuz = [
       "Şiva",
       "Krişna"
     ],
-    "d": 3
+    "d": 3,
+    "k": "Genel Kültür"
   },
   {
     "s": "Bunlardan hangisi popüler bir programlama dilidir?",
@@ -1347,7 +1481,8 @@ var havuz = [
       "Flark",
       "Anon"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Genel Kültür"
   },
   {
     "s": "Avustralya'dan hangi enlem çizgisi geçer?",
@@ -1357,7 +1492,8 @@ var havuz = [
       "Oğlak Dönencesi",
       "Kuzey Kutup Dairesi"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Genel Kültür"
   },
   {
     "s": "Gandhi filminin konusu nedir?",
@@ -1367,7 +1503,8 @@ var havuz = [
       "Yetenekli bir sahtekâr ve dolandırıcı, bir FBI ajanı tarafından takip edilir.",
       "New York'un kuzey kesiminden özgür bir siyah adam kaçırılır ve satılır."
     ],
-    "d": 0
+    "d": 0,
+    "k": "Kültür & Sanat"
   },
   {
     "s": "\"Sachertorte\" hangi ülkeye ait bir çikolatalı pastadır?",
@@ -1377,7 +1514,8 @@ var havuz = [
       "İsviçre",
       "Avusturya"
     ],
-    "d": 3
+    "d": 3,
+    "k": "Coğrafya"
   },
   {
     "s": "Hangi İngiliz heavy metal grubu \"Paranoid\" adlı şarkıyı çıkarmıştır?",
@@ -1387,7 +1525,8 @@ var havuz = [
       "Black Sabbath",
       "Skunk Anansie"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Kültür & Sanat"
   },
   {
     "s": "Hangi filmde \"Dr. Evil\" karakteri vardır?",
@@ -1397,7 +1536,8 @@ var havuz = [
       "Ucuz Roman",
       "Robin Hood'un Maceraları"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Kültür & Sanat"
   },
   {
     "s": "Hangi ülke Yeni Zelanda'da bir Greenpeace gemisini havaya uçurdu?",
@@ -1407,7 +1547,8 @@ var havuz = [
       "Çin",
       "İtalya"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Coğrafya"
   },
   {
     "s": "Hangi İngiliz kralı \"Aslan Yürekli\" olarak bilinirdi?",
@@ -1417,7 +1558,8 @@ var havuz = [
       "I. Edward",
       "VIII. Henry"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Tarih"
   },
   {
     "s": "Hangi ülke brennivín içeceği ile ilişkilendirilir?",
@@ -1427,7 +1569,8 @@ var havuz = [
       "İzlanda",
       "Avusturya"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Coğrafya"
   },
   {
     "s": "\"Clocks\" şarkısını hangi İngiliz grubu çıkarmıştır?",
@@ -1437,7 +1580,8 @@ var havuz = [
       "Travis",
       "Keane"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Kültür & Sanat"
   },
   {
     "s": "Teğmen Pinkerton hangi operada yer alır?",
@@ -1447,7 +1591,8 @@ var havuz = [
       "Candide",
       "Kuğu Gölü"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Coğrafya"
   },
   {
     "s": "Das Boot filminin konusu nedir?",
@@ -1457,7 +1602,8 @@ var havuz = [
       "Eski bir Roma generali, ailesini öldüren imparatordan intikam almak istemektedir.",
       "Savaş esirleri II. Dünya Savaşı sırasında bir Alman kampından kaçmayı planlıyor."
     ],
-    "d": 1
+    "d": 1,
+    "k": "Kültür & Sanat"
   },
   {
     "s": "Björn Borg hangi sporla ilişkilendirilir?",
@@ -1467,7 +1613,8 @@ var havuz = [
       "Futbol",
       "Ragbi"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Genel Kültür"
   },
   {
     "s": "Aşağıdakilerden hangisi Adam Smith'i tanımlar?",
@@ -1477,7 +1624,8 @@ var havuz = [
       "İngiltere'nin ilk Norman Kralı",
       "Batı Hristiyan düşüncesinin büyük bir kısmını şekillendiren etkili Hristiyan aziz ve yazar."
     ],
-    "d": 1
+    "d": 1,
+    "k": "Coğrafya"
   },
   {
     "s": "Bu yemeklerden hangisini Afganistan'da bulmayı en çok beklersiniz?",
@@ -1487,7 +1635,8 @@ var havuz = [
       "Masala Dosa",
       "Ema Datshi"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Genel Kültür"
   },
   {
     "s": "\"Zemberekkuşu'nun Güncesi\"ni hangi yazar yazmıştır?",
@@ -1497,7 +1646,8 @@ var havuz = [
       "Umberto Eco",
       "Søren Kierkegaard"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Kültür & Sanat"
   },
   {
     "s": "Cüce gezegen Plüton, Güneş Sistemi'nin hangi bölgesinde yörüngede döner?",
@@ -1507,7 +1657,8 @@ var havuz = [
       "Dağınık Disk",
       "Oort Bulutu"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Bilim"
   },
   {
     "s": "Hangi Amerikalı şarkıcı, söz yazarı ve dansçı 'The Way You Make Me Feel' adlı şarkıyı çıkarmıştır?",
@@ -1517,7 +1668,8 @@ var havuz = [
       "Michael Jackson",
       "Lionel Richie"
     ],
-    "d": 2
+    "d": 2,
+    "k": "Kültür & Sanat"
   },
   {
     "s": "Üç kenarı olan şeklin adı nedir?",
@@ -1527,7 +1679,8 @@ var havuz = [
       "Kare",
       "Üçgen"
     ],
-    "d": 3
+    "d": 3,
+    "k": "Genel Kültür"
   },
   {
     "s": "UNESCO Dünya Mirası Listesi'nde yer alan Mostar hangi ülkede bulunmaktadır?",
@@ -1537,7 +1690,8 @@ var havuz = [
       "Estonya",
       "Bosna-Hersek"
     ],
-    "d": 3
+    "d": 3,
+    "k": "Coğrafya"
   },
   {
     "s": "Hangi İngiliz rock grubu (1970-) \"News of the World\" adlı stüdyo albümünü çıkarmıştır?",
@@ -1547,7 +1701,8 @@ var havuz = [
       "The Who",
       "Led Zeppelin"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Genel Kültür"
   },
   {
     "s": "Orta Çağ'da sıradan metalleri altına dönüştürme takıntısı olan kişiler kimlerdi?",
@@ -1557,7 +1712,8 @@ var havuz = [
       "Mumcular",
       "Maden eriticiler"
     ],
-    "d": 0
+    "d": 0,
+    "k": "Coğrafya"
   },
   {
     "s": "John F. Kennedy'nin suikastçısı Lee Harvey Oswald'ı kim vurdu?",
@@ -1567,7 +1723,8 @@ var havuz = [
       "James Earl Ray",
       "Sirhan Sirhan"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Genel Kültür"
   },
   {
     "s": "Hangi matematikçinin hayatı Akıl Oyunları filmine ilham kaynağı olmuştur?",
@@ -1577,7 +1734,8 @@ var havuz = [
       "Alan Turing",
       "Paul Erdős"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Kültür & Sanat"
   },
   {
     "s": "Somatoloji neyin çalışmasıdır?",
@@ -1587,7 +1745,8 @@ var havuz = [
       "ahşap",
       "gözler"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Genel Kültür"
   },
   {
     "s": "Hangi Fransız elektronik müzik ikilisi \"Harder, Better, Faster, Stronger\" adlı şarkıyı çıkarmıştır?",
@@ -1597,6 +1756,7 @@ var havuz = [
       "Nouvelle Vague",
       "Indochine"
     ],
-    "d": 1
+    "d": 1,
+    "k": "Kültür & Sanat"
   }
 ];
