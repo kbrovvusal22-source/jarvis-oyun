@@ -65,15 +65,46 @@
   .madalya-svg { width: 44px; height: 44px; margin: 0 auto 4px; display: block; filter: grayscale(100%) brightness(0.65); transition: filter 0.3s; }
   .basarim.acik .madalya-svg { filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65)); }
   #rozet-bilgi { font-size: 11px; color: #7f9cf5; margin-top: 10px; min-height: 16px; font-weight: 500; }
+
+  @keyframes donusSag { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes donusSol { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+  @keyframes surekliParlama { 0% { left: -120%; } 100% { left: 180%; } }
+  @keyframes elmasNabiz { 0%, 100% { box-shadow: 0 0 14px rgba(0, 240, 255, 0.35), inset 0 1px 2px rgba(255,255,255,0.4); } 50% { box-shadow: 0 0 24px rgba(0, 240, 255, 0.7), inset 0 1px 3px rgba(255,255,255,0.6); } }
+  @keyframes altinNabiz { 0%, 100% { box-shadow: 0 0 12px rgba(255, 200, 0, 0.25), inset 0 1px 2px rgba(255,255,255,0.3); } 50% { box-shadow: 0 0 20px rgba(255, 200, 0, 0.55), inset 0 1px 3px rgba(255,255,255,0.5); } }
+  body { background: radial-gradient(circle at 50% 0%, #13284c 0%, #070c18 65%, #04070f 100%) !important; }
+  .ekran-kutu { background: linear-gradient(165deg, rgba(18, 34, 64, 0.92), rgba(8, 15, 30, 0.96)) !important; backdrop-filter: blur(18px); border: 1.5px solid rgba(0, 229, 255, 0.5) !important; border-radius: 26px !important; padding: 22px 16px !important; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.18) !important; }
+  .reaktor-kapsul { position: relative; width: 68px; height: 68px; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; }
+  .reaktor-dis { position: absolute; width: 68px; height: 68px; animation: donusSag 10s linear infinite; }
+  .reaktor-ic { position: absolute; width: 46px; height: 46px; animation: donusSol 6s linear infinite; }
+  .canli-rozet { display: inline-flex; align-items: center; gap: 5px; background: rgba(0, 229, 255, 0.1); border: 1px solid rgba(0, 229, 255, 0.35); color: #00e5ff; font-size: 10px; font-weight: 800; letter-spacing: 1px; padding: 3px 10px; border-radius: 20px; margin-bottom: 6px; }
+  .canli-nokta { width: 6px; height: 6px; border-radius: 50%; background: #00ff88; box-shadow: 0 0 8px #00ff88; }
+  .istatistik-grup { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 16px; }
+  .stat-kart { background: linear-gradient(145deg, rgba(15, 30, 58, 0.9), rgba(9, 18, 36, 0.95)); border: 1px solid rgba(0, 229, 255, 0.3); border-radius: 16px; padding: 10px 8px; text-align: center; box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }
+  .stat-baslik { font-size: 10px; color: #7e98c4; text-transform: uppercase; letter-spacing: 0.6px; display: block; margin-bottom: 3px; }
+  .stat-deger { font-size: 15px; font-weight: 900; color: #fff; }
+  .basarim.acik { animation: altinNabiz 2.8s infinite ease-in-out !important; }
+  .basarim.elmas.acik { animation: elmasNabiz 2.8s infinite ease-in-out !important; }
+  .basarim.acik::before { content: ""; position: absolute; top: -50%; left: -120%; width: 55%; height: 200%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent); transform: skewX(-25deg); animation: surekliParlama 2.6s linear infinite !important; pointer-events: none; }
+  .ucuncul-btn { background: rgba(255, 255, 255, 0.06); color: #a3b8dc; border: 1px solid rgba(163, 184, 220, 0.3); font-weight: 700; font-size: 14px; border-radius: 14px; padding: 12px; margin-top: 9px; width: 100%; cursor: pointer; }
+  .ozet-kutu { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: rgba(9, 18, 36, 0.85); border: 1px solid rgba(0, 229, 255, 0.3); border-radius: 16px; padding: 12px; margin: 12px 0 16px; }
+  .ozet-oge { font-size: 11px; color: #8da4cc; }
+  .ozet-oge b { display: block; font-size: 18px; color: #00e5ff; margin-top: 2px; }
 </style>
 </head>
 <body>
 <div class="kapsayici">
   <div class="ekran-kutu" id="giris-ekrani">
-    <div style="font-size:42px; margin-bottom:8px;">🧠</div>
-    <h2 style="color:#00e5ff; margin:0 0 6px 0;">J.A.R.V.I.S Arena</h2>
-    <p id="hosgeldin-mesaj" style="color:#9bb0d3; font-size:14px; margin:0 0 16px 0;">Hoş geldin yarışmacı!</p>
-    <div class="rozet" style="display:inline-block; margin-bottom:18px;">🏆 Rekorun: <span id="rekor-goster">0</span> Puan</div><div class="rozet" id="havuz-durum" style="display:inline-block; margin-bottom:18px; margin-left:6px;">📊 Yükleniyor...</div>
+    <div class="reaktor-kapsul">
+      <svg class="reaktor-dis" viewBox="0 0 68 68"><circle cx="34" cy="34" r="30" fill="none" stroke="#00e5ff" stroke-width="2" stroke-dasharray="16 8 4 8" opacity="0.85"/></svg>
+      <svg class="reaktor-ic" viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" fill="rgba(0,229,255,0.12)" stroke="#00ff88" stroke-width="1.8" stroke-dasharray="10 6"/><polygon points="23,11 33,23 23,35 13,23" fill="#00e5ff"/></svg>
+    </div>
+    <div class="canli-rozet"><span class="canli-nokta"></span>SİBER BİLGİ ARENASI</div>
+    <h2 style="color:#fff; text-shadow: 0 0 16px rgba(0,229,255,0.65); margin:0 0 4px 0; font-size:23px; letter-spacing:0.8px;">J.A.R.V.İ.S ARENA</h2>
+    <p id="hosgeldin-mesaj" style="color:#8da4cc; font-size:13px; margin:0;">Hoş geldin yarışmacı!</p>
+    <div class="istatistik-grup">
+      <div class="stat-kart"><span class="stat-baslik">🏆 Kişisel Rekor</span><span class="stat-deger" style="color:#ffd700;"><span id="rekor-goster">0</span> P</span></div>
+      <div class="stat-kart"><span class="stat-baslik">📊 Soru İlerlemesi</span><span class="stat-deger" id="havuz-durum" style="font-size:13px;">Yükleniyor...</span></div>
+    </div>
     <div class="kat-secici" id="kat-secici">
       <button class="kat-btn aktif" onclick="kategoriSec('Tümü', this)">🌐 Tümü</button>
       <button class="kat-btn" onclick="kategoriSec('Bilim', this)">🔬 Bilim</button>
@@ -82,7 +113,8 @@
       <button class="kat-btn" onclick="kategoriSec('Kültür & Sanat', this)">🎨 Kültür</button>
       <button class="kat-btn" onclick="kategoriSec('Genel Kültür', this)">💡 Genel</button>
     </div>
-    <button class="ana-btn" onclick="oyunuBaslat()">🚀 Yarışmaya Başla</button><button class="ikincil-btn" onclick="liderlikAc()">🏆 Liderlik Tablosu</button>
+    <button class="ana-btn" onclick="oyunuBaslat()">🚀 Yarışmaya Başla</button>
+    <button class="ikincil-btn" onclick="liderlikAc()">🏆 Liderlik Tablosu</button>
     <div class="rozet-kutu" id="rozet-panel"></div><div id="rozet-bilgi">Detay için bir madalyaya dokun</div>
   </div>
   <div id="oyun-alani" style="display:none; flex-direction:column; flex:1; justify-content:space-between;">
@@ -107,8 +139,8 @@
     <div class="siklar" id="siklar"></div>
   </div>
   <div class="ekran-kutu" id="sonuc" style="display:none;">
-    <div style="font-size:38px; margin-bottom:4px;">🏁</div>
-    <h2 style="color:#fff; text-shadow: 0 0 12px rgba(0,229,255,0.5); margin:0;">Yarışma Tamamlandı!</h2>
+    <div style="font-size:40px; margin-bottom:4px;">🏁</div>
+    <h2 style="color:#fff; text-shadow: 0 0 14px rgba(0,229,255,0.6); margin:0;">Yarışma Tamamlandı!</h2>
     <p id="final-puan" style="font-size:34px; font-weight:900; color:#ffd700; text-shadow: 0 0 16px rgba(255,215,0,0.45); margin:10px 0 4px;"></p>
     <p id="yeni-rekor-etiket" style="color:#4eff9b; font-weight:800; font-size:13px; display:none; margin:4px 0;">🎉 YENİ KİŞİSEL REKOR!</p>
     <div class="ozet-kutu">
@@ -157,7 +189,7 @@ function havuzDurumuGuncelle() {
   var cozulen = JSON.parse(localStorage.getItem("jarvis_cozulen_v3") || "[]");
   var toplam = yedekHavuz.length;
   var el = document.getElementById("havuz-durum");
-  if (el) el.innerText = "📊 Çözülen: " + cozulen.length + " / " + toplam + " Soru";
+  if (el) el.innerText = cozulen.length + " / " + toplam + " Soru";
 }
 setTimeout(havuzDurumuGuncelle, 200);
 
